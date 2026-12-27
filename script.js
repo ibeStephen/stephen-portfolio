@@ -22,7 +22,12 @@
   }
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var sections = document.querySelectorAll(".reveal");
+  var sections = document.querySelectorAll(".reveal, .stagger");
+  document.querySelectorAll(".stagger").forEach(function (group) {
+    Array.prototype.forEach.call(group.children, function (child, i) {
+      child.style.transitionDelay = (i * 0.07) + "s";
+    });
+  });
   if (reduced || !("IntersectionObserver" in window)) {
     sections.forEach(function (el) { el.classList.add("visible"); });
     return;

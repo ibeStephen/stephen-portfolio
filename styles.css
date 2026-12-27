@@ -218,3 +218,72 @@ footer {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* --- Motion: small, hand-tuned, nothing flashy --- */
+
+/* Hero settles in, one line at a time */
+.js .intro > * { opacity: 0; transform: translateY(12px); }
+.js .intro.visible > * {
+  opacity: 1; transform: none;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.js .intro.visible > *:nth-child(2) { transition-delay: 0.08s; }
+.js .intro.visible > *:nth-child(3) { transition-delay: 0.16s; }
+.js .intro.visible > *:nth-child(4) { transition-delay: 0.24s; }
+.js .intro.visible > *:nth-child(5) { transition-delay: 0.32s; }
+.js .intro.visible > *:nth-child(6) { transition-delay: 0.4s; }
+
+/* Rows and groups fade up in sequence (delay set in script.js) */
+.js .stagger > * { opacity: 0; transform: translateY(10px); }
+.js .stagger.visible > * {
+  opacity: 1; transform: none;
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+/* Link underline that draws itself */
+nav a, .contact-line a, .more a {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px; background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.3s ease, color 0.2s ease;
+  text-decoration: none; padding-bottom: 2px;
+}
+nav a:hover, .contact-line a:hover, .more a:hover { background-size: 100% 1px; }
+
+/* Project rows: quiet nudge on hover */
+.project-list li, .roles li { transition: background-color 0.25s ease; }
+.project-list li:hover, .roles li:hover { background-color: #f3eee1; }
+.project-list h3 { transition: color 0.2s ease; }
+.project-list li:hover h3 { color: var(--accent); }
+
+button, .button-link { transition: background-color 0.2s ease, transform 0.15s ease; }
+button:active, .button-link:active { transform: translateY(1px); }
+
+/* Phone: Mia typing, and a slow breathing ring behind it */
+.phone { position: relative; }
+.phone::before {
+  content: ""; position: absolute; inset: 18% 8%;
+  border: 1px solid rgba(159, 216, 180, 0.35); border-radius: 50%;
+  animation: breathe 7s ease-in-out infinite; pointer-events: none;
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(0.92); opacity: 0.35; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+}
+.typing { display: flex; gap: 5px; padding: 4px 6px 10px; }
+.typing span {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #9db8ab; animation: typing 1.6s ease-in-out infinite;
+}
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .intro > *, .js .stagger > * { opacity: 1; transform: none; transition: none; }
+  .phone::before, .typing span { animation: none; }
+  nav a, .contact-line a, .more a { transition: none; }
+}
