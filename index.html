@@ -1,396 +1,677 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stephen Kimanzi, React Native Developer &amp; IT Support, Thika, Kenya</title>
-<meta name="description" content="Stephen Kimanzi builds mobile apps with React Native and TypeScript and does IT support. Based in Thika, Kenya, working remotely. BSc Computer Science, Gretsa University. Open to remote software roles and local IT support roles.">
-<meta property="og:title" content="Stephen Kimanzi, React Native Developer &amp; IT Support">
-<meta property="og:description" content="I build mobile apps. I also keep systems running for the people using them. Thika, Kenya → remote.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stephen Kimanzi, React Native Developer and IT Support, Thika Kenya</title>
+<meta name="description" content="Stephen Kimanzi is a React Native developer and IT support practitioner in Thika, Kenya. Building MindLink. Open to remote software roles and IT support roles around Thika and Nairobi.">
+<meta property="og:title" content="Stephen Kimanzi, React Native Developer and IT Support">
+<meta property="og:description" content="I build mobile apps. I also keep systems running for the people using them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ibestephen.github.io/stephen-portfolio/">
 <meta property="og:image" content="https://avatars.githubusercontent.com/u/236579749?v=4">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2314532d'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' fill='%23faf7f0' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231e1e1e'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23ff4d8d' font-family='monospace' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#faf7f0; --ink:#1c2321; --muted:#5c665f; --accent:#14532d;
-  --accent-soft:#e6efe7; --line:#e2dccf; --dark:#0b1a14; --teal:#2dd4bf;
-  --serif:"Newsreader",Georgia,serif; --sans:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --editor:#1e1e1e;--sidebar:#252526;--panel:#2d2d2d;--titlebar:#3c3c3c;--rail:#333333;
+  --status:#007acc;--text:#e6e6e6;--muted:#9a9a9a;--faint:#6e6e6e;--line:#3a3a3a;
+  --pink:#ff4d8d;--pink2:#ff7ab0;--teal:#4ec9b0;--cyan:#4fc3f7;--yellow:#dcdcaa;--orange:#ce9178;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --display:'Orbitron',var(--mono);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
-::selection{background:var(--accent);color:var(--paper)}
-a{color:var(--accent);text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .35s ease}
-a:hover,a:focus-visible{background-size:100% 1px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:.5rem 1rem;z-index:10}
-.skip:focus{left:0}
-.layout{max-width:1180px;margin:0 auto;padding:0 1.5rem;display:grid;grid-template-columns:340px 1fr;gap:4.5rem}
-.rail-inner{position:sticky;top:0;padding:4.5rem 0 3rem;display:flex;flex-direction:column;max-height:100vh;overflow:auto;scrollbar-width:none}
-.rail-inner::-webkit-scrollbar{display:none}
-.avatar{border-radius:50%;border:1px solid var(--line)}
-.rail h1{font-family:var(--serif);font-weight:600;font-size:2.6rem;line-height:1.05;margin:1.1rem 0 .4rem;letter-spacing:-.01em}
-.role{font-weight:600;margin:0 0 .8rem}
-.dual{font-family:var(--serif);font-style:italic;font-size:1.12rem;color:var(--muted);margin:0 0 .8rem}
-.locator{font-family:var(--mono);font-size:.85rem;margin:0 0 2rem}
-.tz{color:var(--muted)}
-.rail-nav{display:flex;flex-direction:column;gap:.55rem;margin-bottom:2.2rem}
-.rail-nav a{display:flex;align-items:center;gap:.7rem;color:var(--muted);font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:none;transition:color .3s}
-.spy-line{display:inline-block;width:2rem;height:1px;background:var(--muted);opacity:.5;transition:width .35s ease,background .35s,opacity .35s}
-.rail-nav a:hover,.rail-nav a.active{color:var(--ink)}
-.rail-nav a.active .spy-line{width:3.6rem;background:var(--accent);opacity:1}
-.facts{margin:0 0 2rem;border-top:1px solid var(--line)}
-.facts div{display:grid;grid-template-columns:92px 1fr;gap:.8rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
-.facts dt{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding-top:.2rem}
-.facts dd{margin:0;font-size:.92rem;line-height:1.5}
-.rail-contact{font-size:.92rem;line-height:1.9;margin:0}
-.content{padding:4.5rem 0 3rem;min-width:0}
-.section{padding:2.6rem 0;border-top:1px solid var(--line)}
-.section:first-child{border-top:none;padding-top:.4rem}
-h2{font-family:var(--serif);font-weight:600;font-size:1.9rem;margin:0 0 1.2rem}
-h3{font-size:1.05rem;margin:0 0 .35rem}
-p{margin:0 0 1rem;max-width:65ch}
-.subhead{margin:2rem 0 .8rem;font-family:var(--serif);font-size:1.3rem;font-weight:600}
-.kicker{font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:.4rem}
-.stack{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin:0}
-.cat{font-family:var(--mono);font-size:.72rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-left:.5rem;vertical-align:middle}
-.bio-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:1.1rem;background:rgba(255,255,255,.5)}
-.bio-toggle button{font:inherit;font-size:.85rem;font-weight:600;border:none;background:none;color:var(--muted);padding:.25rem .95rem;border-radius:999px;cursor:pointer;transition:background .3s,color .3s}
-.bio-toggle button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
-#bio-short,#bio-long{animation:fadein .45s ease}
-@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.now{margin-top:1.8rem;background:var(--accent-soft);border-radius:12px;padding:1.1rem 1.3rem}
-.now h3{font-family:var(--serif);font-size:1.15rem}
-.now-date{color:var(--muted);font-family:var(--sans);font-size:.85rem;font-weight:400}
-.now ul{margin:.4rem 0 0;padding-left:1.1rem}
-.now li{margin:.3rem 0}
-.case{display:grid;grid-template-columns:1fr 250px;gap:2.5rem;align-items:start;margin-bottom:2.4rem}
-.case h3{font-family:var(--serif);font-size:1.7rem;font-weight:600}
-.case-meta{margin:1.3rem 0 0;border-top:1px solid var(--line)}
-.case-meta div{display:grid;grid-template-columns:92px 1fr;gap:.8rem;padding:.5rem 0;border-bottom:1px solid var(--line)}
-.case-meta dt{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding-top:.25rem}
-.case-meta dd{margin:0;font-size:.94rem}
-.phone-wrap{position:relative;text-align:center}
-.breath-ring{position:absolute;inset:8% -6% auto;height:70%;border:1.5px solid var(--accent);border-radius:50%;opacity:.18;animation:breathe 7s ease-in-out infinite;pointer-events:none}
-@keyframes breathe{0%,100%{transform:scale(.92);opacity:.1}50%{transform:scale(1.04);opacity:.26}}
-.phone{position:relative;background:var(--dark);border-radius:34px;padding:12px;box-shadow:0 24px 48px -24px rgba(11,26,20,.45);transform:rotate(1.2deg);transition:transform .6s cubic-bezier(.22,1,.36,1)}
-.phone:hover{transform:rotate(0) translateY(-4px)}
-.phone-screen{background:#10231a;border-radius:24px;padding:1rem .9rem;color:#e8f2ec;text-align:left;font-size:.85rem;line-height:1.5}
-.phone-bar{display:flex;justify-content:space-between;font-weight:600;margin-bottom:.7rem}
-.phone-time{color:#9db8a9;font-weight:400}
-.chat-date{text-align:center;color:#9db8a9;font-size:.75rem;margin:0 0 .7rem}
-.bubble{border-radius:16px;padding:.6rem .8rem;margin-bottom:.55rem;max-width:92%}
-.bubble-mia{background:#1b3a2a;border-bottom-left-radius:4px}
-.bubble-user{background:var(--accent);margin-left:auto;border-bottom-right-radius:4px}
-.chat-actions{display:flex;gap:.5rem;margin:.7rem 0}
-.chat-actions span{border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:.15rem .8rem;font-size:.8rem}
-.typing{display:flex;gap:4px;padding:.2rem .4rem .6rem}
-.typing span{width:6px;height:6px;border-radius:50%;background:#9db8a9;animation:typing 1.4s infinite}
-.typing span:nth-child(2){animation-delay:.18s}.typing span:nth-child(3){animation-delay:.36s}
-@keyframes typing{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
-.phone-input{border:1px solid #2a4a38;border-radius:999px;padding:.45rem .9rem;color:#9db8a9}
-.caption{font-size:.82rem;color:var(--muted);margin-top:.9rem}
-.project-list,.roles,.how-list{list-style:none;margin:0;padding:0}
-.project-list li{display:grid;grid-template-columns:1fr auto;gap:1.5rem;padding:1.15rem .8rem;margin:0 -.8rem;border-top:1px solid var(--line);border-radius:8px;transition:background .35s,transform .35s}
-.project-list li:hover{background:rgba(255,255,255,.6);transform:translateX(4px)}
-.project-list p{margin:0}
-.project-list .stack{text-align:right;padding-top:.3rem;max-width:180px}
-.more{margin-top:1.2rem}
-.roles li{display:grid;grid-template-columns:96px 1fr;gap:1.5rem;padding:1.15rem 0;border-top:1px solid var(--line)}
-.roles .when{font-family:var(--mono);font-size:.8rem;color:var(--muted);padding-top:.25rem;margin:0}
-.roles p{margin-bottom:.45rem}
-.how-list li{padding:.9rem 0;border-top:1px solid var(--line);max-width:65ch}
-.tools{border-collapse:collapse;width:100%;max-width:680px}
-.tools th,.tools td{text-align:left;padding:.7rem .8rem .7rem 0;border-top:1px solid var(--line);vertical-align:top}
-.tools th{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:500;width:150px;padding-top:.95rem}
-.contact-big{font-family:var(--serif);font-size:clamp(1.25rem,3.4vw,1.8rem);font-weight:600}
-.contact-actions{display:flex;flex-wrap:wrap;gap:.7rem}
-.contact-actions button,.button-link{font:inherit;font-size:.92rem;font-weight:600;color:var(--accent);background:none;border:1px solid var(--accent);border-radius:999px;padding:.45rem 1.15rem;cursor:pointer;transition:background .3s,color .3s,transform .3s}
-.contact-actions button:hover,.button-link:hover{background:var(--accent);color:var(--paper);transform:translateY(-1px)}
-.copy-note{min-height:1.4em;color:var(--muted);font-size:.9rem}
-.availability{font-family:var(--mono);font-size:.83rem;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:1.6rem 0 .5rem;color:var(--muted);font-size:.9rem}
-footer p{margin:0 0 .3rem}
-.colophon{font-size:.83rem}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
-.reveal.visible{opacity:1;transform:none}
-.stagger>*{opacity:0;transform:translateY(14px);transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1)}
-.stagger.visible>*{opacity:1;transform:none}
-.stagger.visible>*:nth-child(1){transition-delay:.05s}.stagger.visible>*:nth-child(2){transition-delay:.13s}
-.stagger.visible>*:nth-child(3){transition-delay:.21s}.stagger.visible>*:nth-child(4){transition-delay:.29s}
-.stagger.visible>*:nth-child(5){transition-delay:.37s}
-@media (max-width:900px){
-  .layout{grid-template-columns:1fr;gap:0}
-  .rail-inner{position:static;max-height:none;padding:2.6rem 0 1rem}
-  .rail h1{font-size:2.2rem}
-  .rail-nav{flex-direction:row;flex-wrap:wrap;gap:1.1rem;margin-bottom:1.6rem}
-  .spy-line{display:none}
-  .content{padding-top:1rem}
-  .case{grid-template-columns:1fr}
-  .phone-wrap{max-width:270px;margin:0 auto}
-  .project-list li{grid-template-columns:1fr;gap:.4rem}
-  .project-list .stack{text-align:left;max-width:none}
-  .roles li{grid-template-columns:1fr;gap:.3rem}
-  .facts div{grid-template-columns:84px 1fr}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#111;color:var(--text);font-family:var(--mono);font-size:15px;line-height:1.65;overflow:hidden}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:var(--mono);cursor:pointer;background:none;border:none;color:inherit}
+::selection{background:rgba(255,77,141,.35)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+.window{display:flex;flex-direction:column;height:100dvh;background:var(--editor)}
+
+/* Title bar */
+.titlebar{height:38px;flex:none;background:var(--titlebar);display:flex;align-items:center;gap:14px;padding:0 14px;position:relative}
+.lights{display:flex;gap:8px}
+.lights span{width:12px;height:12px;border-radius:50%}
+.lights .r{background:#ff5f57}.lights .y{background:#febc2e}.lights .g{background:#28c840}
+.titlebar .win-title{font-size:12.5px;color:#ccc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search-pill{position:absolute;left:50%;transform:translateX(-50%);background:#4a4a4a;border:1px solid #5a5a5a;color:#bbb;border-radius:6px;padding:3px 14px;font-size:12px;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.search-pill kbd{background:#3a3a3a;border:1px solid #5a5a5a;border-radius:3px;padding:0 5px;font-family:var(--mono);font-size:11px}
+
+/* Menu bar */
+.menubar{flex:none;background:var(--panel);display:flex;gap:2px;padding:2px 10px;font-size:12.5px;color:#ccc;border-bottom:1px solid #1a1a1a;overflow-x:auto;scrollbar-width:none}
+.menubar::-webkit-scrollbar{display:none}
+.menubar span{padding:3px 9px;border-radius:4px;white-space:nowrap}
+.menubar span:hover{background:#454545}
+
+.body-row{flex:1;display:flex;min-height:0}
+
+/* Icon rail */
+.rail{width:50px;flex:none;background:var(--rail);display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:4px}
+.rail button{width:42px;height:42px;font-size:19px;color:#a8a8a8;border-left:2px solid transparent;display:flex;align-items:center;justify-content:center}
+.rail button:hover{color:#fff}
+.rail button.active{color:#fff;border-left-color:#fff}
+.rail .spacer{flex:1}
+.rail img{width:26px;height:26px;border-radius:50%;border:1px solid #555}
+
+/* Explorer */
+.explorer{width:228px;flex:none;background:var(--sidebar);border-right:1px solid #1a1a1a;padding:12px 0;overflow-y:auto;font-size:13.5px}
+.explorer h2{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:500;padding:0 16px 10px}
+.explorer .folder{padding:2px 16px;color:#ccc;font-weight:700;font-size:12.5px;letter-spacing:.04em}
+.explorer .src{padding:2px 16px 2px 30px;color:#bbb}
+.file-btn{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:4px 16px 4px 44px;color:#c9c9c9;font-size:13.5px}
+.file-btn:hover{background:#2a2d2e}
+.file-btn.active{background:#37373d;color:#fff}
+.file-btn .dot{width:8px;height:8px;border-radius:2px;flex:none}
+.explorer .side-foot{margin:18px 14px 0;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.7}
+.explorer .side-foot .avail{color:var(--teal)}
+.ask-btn{margin:14px;width:calc(100% - 28px);border:1px solid #4a4a4a;border-radius:20px;padding:7px 10px;color:#ddd;font-size:12.5px}
+.ask-btn:hover{border-color:var(--pink);color:#fff}
+
+/* Editor column */
+.editor-col{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--editor)}
+.tabbar{flex:none;display:flex;background:var(--sidebar);overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #1a1a1a}
+.tabbar::-webkit-scrollbar{display:none}
+.tab{display:flex;align-items:center;gap:8px;padding:9px 16px;font-size:13px;color:#9a9a9a;background:#2d2d2d;border-right:1px solid #1a1a1a;white-space:nowrap;border-top:1px solid transparent}
+.tab:hover{color:#ddd}
+.tab.active{background:var(--editor);color:#fff;border-top-color:var(--pink)}
+.tab .dot{width:8px;height:8px;border-radius:2px}
+.breadcrumb{flex:none;padding:7px 22px;font-size:12.5px;color:var(--muted);border-bottom:1px solid #2a2a2a;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.breadcrumb::-webkit-scrollbar{display:none}
+.breadcrumb b{color:#ddd;font-weight:500}
+.editor{flex:1;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth}
+.pane{display:none;max-width:980px;margin:0 auto;padding:44px 48px 80px}
+.pane.active{display:block}
+.pane.active>*{animation:rise .55s ease both}
+.pane.active>*:nth-child(2){animation-delay:.06s}.pane.active>*:nth-child(3){animation-delay:.12s}
+.pane.active>*:nth-child(4){animation-delay:.18s}.pane.active>*:nth-child(5){animation-delay:.24s}
+.pane.active>*:nth-child(6){animation-delay:.3s}.pane.active>*:nth-child(7){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+.comment{color:var(--teal);font-size:13.5px;margin-bottom:14px;word-break:break-word}
+h1.hero-name{font-family:var(--display);font-weight:900;font-size:clamp(44px,8.5vw,92px);line-height:1.04;letter-spacing:.01em;text-transform:uppercase}
+h1.hero-name .pink{color:var(--pink);display:block}
+.hero-rule{width:120px;height:4px;background:var(--pink);margin:26px 0;border-radius:2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #454545;border-radius:20px;padding:6px 14px;font-size:13px;color:#ddd;background:#262626}
+.chip i{width:8px;height:8px;border-radius:50%;flex:none}
+.type-line{font-size:clamp(17px,2.6vw,22px);color:#fff;min-height:1.6em;margin-bottom:20px}
+.type-line .prompt{color:var(--pink);font-weight:700}
+.caret{display:inline-block;width:9px;height:1.05em;background:var(--pink);vertical-align:text-bottom;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.intro{max-width:680px;color:#cfcfcf;font-size:15.5px;margin-bottom:30px}
+.kw{color:var(--cyan)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:42px}
+.btn{display:inline-block;padding:11px 22px;border-radius:6px;font-size:14px;border:1px solid #555;color:#eee;background:#2a2a2a;transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.btn:hover{text-decoration:none;transform:translateY(-2px);border-color:#888}
+.btn.primary{background:var(--status);border-color:var(--status);color:#fff;font-weight:700}
+.btn.primary:hover{background:#1a8ad4}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:36px;background:#232323}
+.stat{padding:20px 16px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat .num{font-family:var(--display);font-weight:800;font-size:clamp(24px,4vw,38px);color:#fff}
+.stat .num em{color:var(--pink);font-style:normal}
+.stat .lbl{color:var(--muted);font-size:12px;margin-top:4px;line-height:1.5}
+.socials{display:flex;flex-wrap:wrap;gap:10px}
+.socials a{border:1px solid #454545;border-radius:20px;padding:7px 16px;color:#ddd;font-size:13px;background:#262626;word-break:break-all}
+.socials a:hover{border-color:var(--cyan);color:#fff;text-decoration:none}
+
+h2.pane-title{font-family:var(--display);font-weight:800;font-size:clamp(28px,5vw,44px);text-transform:uppercase;line-height:1.15;margin-bottom:8px}
+h2.pane-title .pink{color:var(--pink)}
+.pane-sub{color:var(--muted);margin-bottom:30px;max-width:640px}
+.prose p{color:#cfcfcf;max-width:700px;margin-bottom:18px}
+.facts{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:28px;background:#232323}
+.fact{display:flex;gap:18px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.fact:last-child{border-bottom:none}
+.fact dt{color:var(--pink2);flex:0 0 150px}
+.fact dd{color:#ddd;word-break:break-word}
+
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{border:1px solid var(--line);border-radius:12px;padding:24px;background:#232323;transition:transform .2s ease,border-color .2s ease}
+.card:hover{transform:translateY(-4px);border-color:#555}
+.card .icon{font-size:30px;margin-bottom:12px}
+.card h3{font-size:18px;color:#fff;margin-bottom:4px}
+.card .tag{color:var(--teal);font-size:12px;margin-bottom:10px}
+.card p{color:#c4c4c4;font-size:14px;margin-bottom:16px}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.pill{font-size:11.5px;border:1px solid #454545;border-radius:14px;padding:3px 10px;color:#bbb;background:#2a2a2a}
+.card .links{font-size:13px;display:flex;gap:16px;flex-wrap:wrap}
+
+.json-frame{border:1px solid var(--line);border-radius:12px;background:#1b1b1b;padding:26px;font-size:14px}
+.json-frame .brace{color:var(--yellow)}
+.skill-group{margin:20px 0 20px 22px}
+.skill-group h3{color:var(--cyan);font-size:15px;font-weight:500;margin-bottom:10px}
+.skill-group h3::before{content:'"';color:var(--orange)}
+.skill-group h3::after{content:'": [';color:var(--orange)}
+
+.timeline{position:relative;margin-left:10px;padding-left:34px;border-left:2px solid #3a3a3a}
+.tl-item{position:relative;padding-bottom:34px}
+.tl-item:last-child{padding-bottom:6px}
+.tl-item::before{content:'';position:absolute;left:-43px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--pink);border:3px solid var(--editor)}
+.tl-item h3{color:#fff;font-size:17px}
+.tl-item .org{color:var(--pink2)}
+.tl-item .when{color:var(--muted);font-size:12.5px;margin:2px 0 8px}
+.tl-item p,.tl-item li{color:#c4c4c4;font-size:14px}
+.tl-item ul{padding-left:18px}
+
+.css-frame{border:1px solid var(--line);border-radius:12px;background:#1b1b1b;padding:26px}
+.css-frame .sel{color:var(--yellow)}
+.css-frame .prop{color:var(--cyan)}
+.css-frame .val{color:var(--orange)}
+.contact-rows{margin:8px 0 26px 22px;font-size:14.5px;line-height:2.1;word-break:break-word}
+form.contact-form{display:grid;gap:14px;max-width:560px;margin-top:8px}
+form.contact-form label{font-size:13px;color:var(--muted);display:grid;gap:6px}
+form.contact-form input,form.contact-form textarea{background:#2a2a2a;border:1px solid #454545;border-radius:6px;color:#fff;font-family:var(--mono);font-size:14px;padding:11px 13px;width:100%}
+form.contact-form input:focus,form.contact-form textarea:focus{outline:none;border-color:var(--status)}
+.form-note{color:var(--faint);font-size:12.5px}
+
+.readme h2{font-family:var(--display);font-size:clamp(26px,5vw,40px);text-transform:uppercase;margin-bottom:16px}
+.readme h2 .pink{color:var(--pink)}
+.quick-links{display:grid;gap:10px;margin:24px 0;max-width:520px}
+.quick-links button,.quick-links a{display:flex;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:13px 18px;color:#ddd;background:#232323;font-size:14px;text-align:left}
+.quick-links button:hover,.quick-links a:hover{border-color:var(--pink);text-decoration:none}
+.signoff{margin-top:34px;color:var(--muted)}
+.signoff .name{font-family:var(--display);color:#fff;font-size:20px;margin-top:6px}
+
+/* Ask panel */
+.ask-panel{position:fixed;right:18px;bottom:44px;width:min(360px,calc(100vw - 36px));background:#252526;border:1px solid #454545;border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.55);z-index:50;display:none;flex-direction:column;overflow:hidden}
+.ask-panel.open{display:flex}
+.ask-head{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;background:#2d2d2d;font-size:13.5px;color:#fff}
+.ask-head button{color:var(--muted);font-size:16px}
+.ask-body{padding:16px;font-size:13.5px;color:#cfcfcf;max-height:46dvh;overflow-y:auto}
+.ask-body .q{color:var(--pink2);margin-bottom:6px}
+.ask-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px}
+.ask-chips button{border:1px solid #4a4a4a;border-radius:16px;padding:6px 12px;font-size:12.5px;color:#ddd}
+.ask-chips button:hover{border-color:var(--pink);color:#fff}
+
+/* Status bar */
+.statusbar{flex:none;height:30px;background:var(--status);color:#fff;display:flex;align-items:center;gap:18px;padding:0 14px;font-size:12.5px;overflow:hidden;white-space:nowrap}
+.statusbar .grow{flex:1}
+.statusbar .hide-s{display:inline}
+
+/* Mobile */
+@media (max-width:820px){
+  .rail,.explorer,.menubar,.search-pill{display:none}
+  .titlebar{justify-content:center}
+  .titlebar .lights{position:absolute;left:14px}
+  .pane{padding:30px 20px 64px}
+  .cards{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{border-bottom:1px solid var(--line)}
+  .stat:nth-child(2n){border-right:none}
+  .stat:nth-child(3),.stat:nth-child(4){border-bottom:none}
+  .fact{flex-direction:column;gap:2px}
+  .fact dt{flex:none}
+  .skill-group,.contact-rows{margin-left:8px}
+  .json-frame,.css-frame{padding:18px 14px}
+  .breadcrumb{padding:7px 20px}
+  .statusbar{gap:12px;font-size:11.5px}
+  .statusbar .hide-s{display:none}
+  .cta-row .btn{flex:1 1 auto;text-align:center}
+  .ask-panel{right:12px;bottom:40px}
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
-  .reveal,.stagger>*{opacity:1;transform:none}
-}
-
-/* Mobile hardening */
-html,body{overflow-x:hidden}
-img{max-width:100%;height:auto}
-.avatar{width:72px;height:72px;object-fit:cover}
-.rail-contact a,.contact-big a{overflow-wrap:anywhere;word-break:break-word}
-@media (max-width:900px){
-  body{font-size:16px}
-  .layout{padding:0 22px;max-width:100%}
-  .rail-inner{padding:2rem 0 .5rem}
-  .rail h1{font-size:clamp(2rem,9vw,2.6rem)}
-  .rail-nav{flex-direction:row;flex-wrap:wrap;gap:.4rem 1.1rem}
-  .rail-nav a{padding:.45rem 0;min-height:40px}
-  .facts div{grid-template-columns:1fr;gap:.15rem;padding:.65rem 0}
-  .facts dd{margin:0}
-  .case-meta div{grid-template-columns:1fr;gap:.15rem}
-  .tools th{width:110px}
-  .section{padding:2rem 0}
-  h2{font-size:1.65rem}
-}
-@media (max-width:430px){
-  .layout{padding:0 20px}
-  .tools,.tools tbody,.tools tr,.tools th,.tools td{display:block;width:100%}
-  .tools th{border-top:1px solid var(--line);padding:.7rem 0 .1rem}
-  .tools td{border-top:none;padding:.1rem 0 .7rem}
-  .project-list li{margin:0;padding-left:0;padding-right:0}
+  .editor{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .caret{animation:none}
 }
 
 </style>
-<noscript><style>.reveal,.stagger>*{opacity:1;transform:none}#bio-long{display:block}</style></noscript>
 </head>
 <body>
-<a class="skip" href="#about">Skip to content</a>
+<div class="window">
+  <header class="titlebar">
+    <div class="lights" aria-hidden="true"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+    <div class="win-title">stephen-kimanzi : portfolio</div>
+    <div class="search-pill" aria-hidden="true"><span>stephen-kimanzi</span><kbd>Ctrl</kbd><kbd>P</kbd></div>
+  </header>
+  <nav class="menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Run</span><span>Terminal</span><span>Help</span></nav>
 
-<div class="layout">
-  <!-- Identity rail (collapses to header on mobile) -->
-  <aside class="rail">
-    <div class="rail-inner">
-      <img class="avatar" src="https://avatars.githubusercontent.com/u/236579749?v=4" alt="Photo of Stephen Kimanzi" width="72" height="72">
-      <h1>Stephen Kimanzi</h1>
-      <p class="role">React Native developer<br>&amp; IT support practitioner</p>
-      <p class="dual">I build mobile apps. I also keep systems running for the people using them.</p>
-      <p class="locator">Thika, Kenya <span aria-hidden="true">→</span> remote <span class="tz">(EAT, UTC+3)</span></p>
-
-      <nav class="rail-nav" aria-label="Sections">
-        <a href="#about" data-spy="about"><span class="spy-line" aria-hidden="true"></span>About</a>
-        <a href="#work" data-spy="work"><span class="spy-line" aria-hidden="true"></span>Work</a>
-        <a href="#experience" data-spy="experience"><span class="spy-line" aria-hidden="true"></span>Experience</a>
-        <a href="#how" data-spy="how"><span class="spy-line" aria-hidden="true"></span>How I work</a>
-        <a href="#contact" data-spy="contact"><span class="spy-line" aria-hidden="true"></span>Contact</a>
-      </nav>
-
-      <dl class="facts">
-        <div><dt>Now</dt><dd>Industrial intern, Cly Technologies; freelance React Native for a US client</dd></div>
-        <div><dt>Building</dt><dd>MindLink, a mental-wellness app</dd></div>
-        <div><dt>Looking for</dt><dd>Remote software roles, or IT support around Thika &amp; Nairobi</dd></div>
-        <div><dt>Availability</dt><dd>Can start immediately</dd></div>
-      </dl>
-
-      <p class="rail-contact">
-        <a href="mailto:stephenkimanzi3022@gmail.com">stephenkimanzi3022@gmail.com</a><br>
-        <a href="tel:+254799155636">+254 799 155 636</a><br>
-        <a href="https://github.com/ibeStephen">github.com/ibeStephen</a>
-      </p>
+  <div class="body-row">
+    <div class="rail" aria-hidden="true">
+      <button class="active" tabindex="-1" title="Explorer">&#128193;</button>
+      <button tabindex="-1" title="Search">&#128269;</button>
+      <button tabindex="-1" title="Source Control">&#128268;</button>
+      <button tabindex="-1" title="Run and Debug">&#9654;</button>
+      <button tabindex="-1" title="Extensions">&#129513;</button>
+      <div class="spacer"></div>
+      <img src="https://avatars.githubusercontent.com/u/236579749?v=4" alt="">
+      <button tabindex="-1" title="Settings">&#9881;</button>
     </div>
-  </aside>
 
-  <main class="content">
-    <section id="about" class="section reveal">
-      <h2>About</h2>
-      <div class="bio-toggle" role="group" aria-label="Bio length">
-        <button type="button" id="bio-short-btn" aria-pressed="true">Short</button>
-        <button type="button" id="bio-long-btn" aria-pressed="false">Long</button>
+    <aside class="explorer" aria-label="Portfolio files">
+      <h2>EXPLORER</h2>
+      <div class="folder">&#9662; PORTFOLIO</div>
+      <div class="src">&#9662; src</div>
+      <div id="file-list"></div>
+      <button class="ask-btn" id="ask-open" type="button">&#10024; Ask about Stephen</button>
+      <div class="side-foot">
+        <div class="avail">&#9679; Open to work</div>
+        <div>Thika, Kenya (EAT, UTC+3)</div>
+        <div>Can start immediately</div>
       </div>
-      <div id="bio-short">
-        <p>I&rsquo;m a software developer in Thika, Kenya. Most of my work is React Native and TypeScript, with Node.js APIs behind it. I also do IT support: setting up machines, fixing network problems, helping people get unstuck. I finished a BSc in Computer Science at Gretsa University.</p>
-      </div>
-      <div id="bio-long" hidden>
-        <p>I&rsquo;m a software developer in Thika, Kenya. Most of my work is React Native and TypeScript, with Node.js APIs behind it. I also do IT support: setting up machines, fixing network problems, helping people get unstuck.</p>
-        <p>The two halves feed each other. Four years of support work taught me how software actually fails in people&rsquo;s hands: the printer that won&rsquo;t print before a deadline, the Wi-Fi that drops in one corner of the office. Building apps taught me the other side, how much of that pain is decided months earlier, in code. I try to build like someone who will have to support what he ships, because often I will.</p>
-        <p>Right now I&rsquo;m an industrial intern at Cly Technologies, where I build client websites, and I freelance in React Native for a client in the US. On my own time I&rsquo;m building MindLink. I was Secretary General of the Developer Club at Gretsa University, and I&rsquo;m working through Cisco and HarvardX courses on the side.</p>
-      </div>
+    </aside>
 
-      <div class="now">
-        <h3>Now <span class="now-date">· December 2026</span></h3>
-        <ul>
-          <li>Building MindLink, wiring up the sleep module and password reset next.</li>
-          <li>Interning at Cly Technologies and freelancing in React Native for a US client.</li>
-          <li>Looking for my next role: remote software, or IT support around Thika and Nairobi. I can start immediately.</li>
-        </ul>
-      </div>
-    </section>
+    <main class="editor-col">
+      <div class="tabbar" id="tabbar" role="tablist" aria-label="Open files"></div>
+      <div class="breadcrumb" id="breadcrumb">stephen-kimanzi &gt; src &gt; <b>home.tsx</b></div>
 
-    <section id="work" class="section reveal">
-      <h2>Selected work</h2>
+      <div class="editor" id="editor">
 
-      <article class="case">
-        <div class="case-text">
-          <p class="kicker">Mobile app · flagship · in development</p>
-          <h3>MindLink</h3>
-          <p>MindLink is a mental-wellness app I&rsquo;m building on my own. Plenty of wellness apps give generic advice. MindLink&rsquo;s assistant, Mia, answers using what you&rsquo;ve actually logged (your mood, your sleep, your journal entries), so a rough night shows up in the next morning&rsquo;s conversation.</p>
-          <p>It has ten screens: mood tracking, journaling, medication reminders, a sleep module, and chat with Mia, all in a calm dark-green design meant for evening use. The backend is Node.js and Express on MongoDB Atlas, with JWT authentication and refresh-token rotation. Mia runs on OpenAI&rsquo;s GPT-4o, with a service layer that turns your logged data into context for the model. There are Jest tests on the backend, and Expo push notifications for check-ins and medication reminders.</p>
-          <p>Honest status: it isn&rsquo;t on the app stores yet, and the sleep screen still shows sample data while I finish wiring it to the backend. Next steps are password reset, real sleep data, and a Play Store release.</p>
-          <dl class="case-meta">
-            <div><dt>Role</dt><dd>Solo: design, mobile app, backend</dd></div>
-            <div><dt>Built with</dt><dd>React Native, Expo, TypeScript, Node.js, Express, MongoDB Atlas, GPT-4o, Jest</dd></div>
-            <div><dt>Status</dt><dd>In development, not yet on app stores</dd></div>
-            <div><dt>Code</dt><dd><a href="https://github.com/ibeStephen/mindlink">github.com/ibeStephen/mindlink</a></dd></div>
+        <section class="pane" id="pane-home" aria-label="Home">
+          <p class="comment">// hello world, I am</p>
+          <h1 class="hero-name">Stephen<span class="pink">Kimanzi</span></h1>
+          <div class="hero-rule"></div>
+          <div class="chips">
+            <span class="chip"><i style="background:#ff4d8d"></i>React Native Developer</span>
+            <span class="chip"><i style="background:#4ec9b0"></i>IT Support</span>
+            <span class="chip"><i style="background:#4fc3f7"></i>Full-Stack</span>
+            <span class="chip"><i style="background:#dcdcaa"></i>@ Cly Technologies (intern)</span>
+          </div>
+          <p class="type-line"><span class="prompt">&gt;</span> <span id="typewriter"></span><span class="caret" aria-hidden="true"></span></p>
+          <p class="intro">I build <span class="kw">mobile apps</span> and the <span class="kw">backends</span> behind them with React Native, TypeScript and Node.js. I also do <span class="kw">IT support</span>, four years of setting up machines, fixing network problems and helping people get unstuck. BSc Computer Science, Gretsa University. Based in Thika, Kenya.</p>
+          <div class="cta-row">
+            <button class="btn primary" type="button" data-goto="projects">View projects</button>
+            <button class="btn" type="button" data-goto="about">About me</button>
+            <button class="btn" type="button" data-goto="contact">Contact</button>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="num">4<em>+</em></div><div class="lbl">Years IT support</div></div>
+            <div class="stat"><div class="num">6<em>+</em></div><div class="lbl">Projects built</div></div>
+            <div class="stat"><div class="num">10</div><div class="lbl">MindLink screens</div></div>
+            <div class="stat"><div class="num">&#8734;</div><div class="lbl">Curiosity</div></div>
+          </div>
+          <div class="socials">
+            <a href="https://github.com/ibeStephen" target="_blank" rel="noopener">GitHub: ibeStephen</a>
+            <a href="mailto:stephenkimanzi3022@gmail.com">stephenkimanzi3022@gmail.com</a>
+            <a href="tel:+254799155636">+254 799 155 636</a>
+          </div>
+        </section>
+
+        <section class="pane" id="pane-about" aria-label="About">
+          <p class="comment">// about.html</p>
+          <h2 class="pane-title">About <span class="pink">me</span></h2>
+          <p class="pane-sub">Two halves of one job: building software, and keeping it running for real people.</p>
+          <div class="prose">
+            <p>I am a software developer in Thika, Kenya. Most of my work is React Native and TypeScript, with Node.js APIs behind it. Right now I am an industrial intern at Cly Technologies, and I freelance in React Native for a US based client.</p>
+            <p>I also do IT support. Four years of it: setting up laptops, installing software, sorting printers and Wi-Fi, structured cabling, backups, and training users who would rather be doing anything else. That work taught me how software actually fails in people&rsquo;s hands, and it changed how I build.</p>
+            <p>My main project is MindLink, a mental wellness app I am building on my own. Its assistant, Mia, answers using what a person has actually logged: mood, sleep and journal entries. It is in development and not on the app stores yet.</p>
+            <p>I finished a BSc in Computer Science at Gretsa University, where I was Secretary General of the Developer Club. I am still learning on the side through Cisco and HarvardX courses.</p>
+          </div>
+          <dl class="facts">
+            <div class="fact"><dt>Based in</dt><dd>Thika, Kenya. Available on site around Thika, Kiambu and Nairobi, and remote.</dd></div>
+            <div class="fact"><dt>Now</dt><dd>Industrial intern at Cly Technologies. Freelance React Native for a US client.</dd></div>
+            <div class="fact"><dt>Building</dt><dd>MindLink, a mental wellness app with an AI companion.</dd></div>
+            <div class="fact"><dt>Looking for</dt><dd>Remote software roles, or IT support roles around Thika and Nairobi.</dd></div>
+            <div class="fact"><dt>Availability</dt><dd>Can start immediately. Comfortable with rotating shifts, including nights and weekends.</dd></div>
+            <div class="fact"><dt>Education</dt><dd>BSc Computer Science, Gretsa University.</dd></div>
           </dl>
-        </div>
-        <div class="phone-wrap">
-          <div class="breath-ring" aria-hidden="true"></div>
-          <div class="phone" role="img" aria-label="Preview of the MindLink app: a chat with Mia, the in-app assistant">
-            <div class="phone-screen">
-              <div class="phone-bar"><span>MindLink</span><span class="phone-time">9:41</span></div>
-              <p class="chat-date">Tuesday evening</p>
-              <div class="bubble bubble-mia">Evening, Stephen. You logged a rough night&rsquo;s sleep and a low mood this morning. How are you feeling now?</div>
-              <div class="bubble bubble-user">Better. Work was busy but okay.</div>
-              <div class="bubble bubble-mia">Good to hear. Want a two-minute breathing exercise before bed, or shall we just note today in your journal?</div>
-              <div class="chat-actions"><span>Breathe</span><span>Journal</span></div>
-              <div class="typing" aria-hidden="true"><span></span><span></span><span></span></div>
-              <div class="phone-input">Message Mia…</div>
+        </section>
+
+        <section class="pane" id="pane-projects" aria-label="Projects">
+          <p class="comment">// projects.js : things I have built</p>
+          <h2 class="pane-title">Selected <span class="pink">work</span></h2>
+          <p class="pane-sub">One flagship, a few client sites, and the projects that taught me the most.</p>
+          <div class="cards">
+            <article class="card reveal">
+              <div class="icon" aria-hidden="true">&#129504;</div>
+              <h3>MindLink</h3>
+              <p class="tag">Flagship. Full-stack, AI. In development.</p>
+              <p>A mental wellness app built around Mia, an AI companion powered by GPT-4o. Mia answers using what you have actually logged: your mood, your sleep and your journal entries. Ten screens, a Node and Express API on MongoDB Atlas, JWT auth with refresh token rotation, Expo push reminders and Jest tests on the backend. Not on the app stores yet, and the sleep screen still runs on sample data while I finish it.</p>
+              <div class="pills"><span class="pill">React Native</span><span class="pill">Expo</span><span class="pill">TypeScript</span><span class="pill">Node.js</span><span class="pill">Express</span><span class="pill">MongoDB Atlas</span><span class="pill">GPT-4o</span><span class="pill">JWT</span><span class="pill">Jest</span></div>
+              <div class="links"><a href="https://github.com/ibeStephen/mindlink" target="_blank" rel="noopener">View code</a></div>
+            </article>
+            <article class="card reveal">
+              <div class="icon" aria-hidden="true">&#128663;</div>
+              <h3>Thika Prestige Motors</h3>
+              <p class="tag">Client website. Delivered solo.</p>
+              <p>A vehicle inventory site with a secure admin panel for a car dealer in Thika. I took it from requirements gathering to handover, so the client can update stock without calling a developer every time.</p>
+              <div class="pills"><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">JavaScript</span><span class="pill">PHP</span><span class="pill">MySQL</span></div>
+            </article>
+            <article class="card reveal">
+              <div class="icon" aria-hidden="true">&#127769;</div>
+              <h3>The Vault</h3>
+              <p class="tag">Website. Built at Cly Technologies.</p>
+              <p>A website for an exclusive nightclub, with events, gallery and contact pages. Each page loads its content from a single PHP backend, built during my industrial internship.</p>
+              <div class="pills"><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">JavaScript</span><span class="pill">PHP</span><span class="pill">MySQL</span></div>
+            </article>
+            <article class="card reveal">
+              <div class="icon" aria-hidden="true">&#127807;</div>
+              <h3>Malkan Nutritive Herbs</h3>
+              <p class="tag">Client storefront. M-Pesa ordering.</p>
+              <p>A three page storefront for a herbal products business in Maua, Meru. Visitors open a product order form and choose to pay with M-Pesa through the Daraja API or pay on delivery.</p>
+              <div class="pills"><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">JavaScript</span><span class="pill">M-Pesa Daraja</span></div>
+            </article>
+            <article class="card reveal">
+              <div class="icon" aria-hidden="true">&#128225;</div>
+              <h3>Smart Attendance</h3>
+              <p class="tag">IoT. Full-stack.</p>
+              <p>An RFID based attendance system that replaces paper registers. Cards are tapped, records land in a web app instantly, and roll call stops eating the first ten minutes of every session.</p>
+              <div class="pills"><span class="pill">RFID</span><span class="pill">IoT</span><span class="pill">Full-stack</span></div>
+            </article>
+            <article class="card reveal">
+              <div class="icon" aria-hidden="true">&#128260;</div>
+              <h3>Routine Builder</h3>
+              <p class="tag">Mobile. Productivity.</p>
+              <p>A habit tracker for building routines that last, built with React Native, TypeScript and Expo. Scoped in phases, starting with a small shippable MVP instead of everything at once.</p>
+              <div class="pills"><span class="pill">React Native</span><span class="pill">TypeScript</span><span class="pill">Expo</span></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="pane" id="pane-skills" aria-label="Skills">
+          <p class="comment">// skills.json</p>
+          <h2 class="pane-title">Skills <span class="pink">&amp; tools</span></h2>
+          <p class="pane-sub">What I reach for, grouped the way I actually use it.</p>
+          <div class="json-frame">
+            <div class="brace">{</div>
+            <div class="skill-group reveal">
+              <h3>mobile</h3>
+              <div class="pills"><span class="pill">React Native</span><span class="pill">Expo</span><span class="pill">TypeScript</span><span class="pill">JavaScript</span></div>
+            </div>
+            <div class="skill-group reveal">
+              <h3>webAndBackend</h3>
+              <div class="pills"><span class="pill">Node.js</span><span class="pill">Express</span><span class="pill">PHP</span><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">REST APIs</span></div>
+            </div>
+            <div class="skill-group reveal">
+              <h3>data</h3>
+              <div class="pills"><span class="pill">MongoDB</span><span class="pill">PostgreSQL</span><span class="pill">MySQL</span><span class="pill">Supabase</span><span class="pill">Firebase</span></div>
+            </div>
+            <div class="skill-group reveal">
+              <h3>itSupport</h3>
+              <div class="pills"><span class="pill">Desktop setup</span><span class="pill">Troubleshooting</span><span class="pill">Printers and peripherals</span><span class="pill">Wi-Fi and LAN</span><span class="pill">Structured cabling</span><span class="pill">Backups</span><span class="pill">User support and training</span><span class="pill">Documentation</span></div>
+            </div>
+            <div class="brace">}</div>
+          </div>
+        </section>
+
+        <section class="pane" id="pane-experience" aria-label="Experience">
+          <p class="comment">// experience.ts</p>
+          <h2 class="pane-title">Where I have <span class="pink">worked</span></h2>
+          <p class="pane-sub">Internship, freelance, support work and community leadership.</p>
+          <div class="timeline">
+            <div class="tl-item reveal">
+              <h3>Industrial Intern <span class="org">at Cly Technologies</span></h3>
+              <p class="when">Current</p>
+              <ul>
+                <li>Building client websites with HTML, CSS, JavaScript, PHP and MySQL.</li>
+                <li>Following company naming and database conventions, shipping in small steady releases.</li>
+                <li>Built The Vault nightclub site during the internship.</li>
+              </ul>
+            </div>
+            <div class="tl-item reveal">
+              <h3>Freelance React Native Developer <span class="org">for a US client, remote</span></h3>
+              <p class="when">Current</p>
+              <ul>
+                <li>Mobile development in React Native and TypeScript with a remote team.</li>
+                <li>Git based workflow, async communication across time zones.</li>
+              </ul>
+            </div>
+            <div class="tl-item reveal">
+              <h3>IT Support Practitioner</h3>
+              <p class="when">Four years of practical experience</p>
+              <ul>
+                <li>Computer and laptop setup, troubleshooting, software installation and updates.</li>
+                <li>Printer and peripheral support, Wi-Fi setup, basic LAN networking and connectivity diagnosis.</li>
+                <li>Hands on structured cabling, data backups, user support and training.</li>
+                <li>Comfortable with rotating shifts, including nights and weekends.</li>
+              </ul>
+            </div>
+            <div class="tl-item reveal">
+              <h3>Secretary General <span class="org">Developer Club, Gretsa University</span></h3>
+              <p class="when">University leadership</p>
+              <p>Helped run the student developer community: organising sessions, keeping records and getting people to show up.</p>
+            </div>
+            <div class="tl-item reveal">
+              <h3>BSc Computer Science <span class="org">Gretsa University, Thika</span></h3>
+              <p class="when">Degree. Cisco and HarvardX courses in progress.</p>
+              <p>Final projects included Smart Attendance, an RFID attendance system, and the start of MindLink.</p>
             </div>
           </div>
-          <p class="caption">Mia, MindLink&rsquo;s assistant, answering from logged mood and sleep.</p>
-        </div>
-      </article>
+        </section>
 
-      <ul class="project-list stagger">
-        <li>
-          <div>
-            <h3>Thika Prestige Motors <span class="cat">Client website</span></h3>
-            <p>A vehicle-inventory website with a secure admin panel for a car dealer in Thika. I handled it from requirements to handover.</p>
+        <section class="pane" id="pane-contact" aria-label="Contact">
+          <p class="comment">/* contact.css */</p>
+          <h2 class="pane-title">Get in <span class="pink">touch</span></h2>
+          <p class="pane-sub">Hiring for a remote software role, or an IT support role around Thika and Nairobi? Email is the fastest way to reach me. I reply within a day or two.</p>
+          <div class="css-frame">
+            <div><span class="sel">.stephen</span> {</div>
+            <div class="contact-rows">
+              <div><span class="prop">email</span>: <a class="val" href="mailto:stephenkimanzi3022@gmail.com">stephenkimanzi3022@gmail.com</a>;</div>
+              <div><span class="prop">phone</span>: <a class="val" href="tel:+254799155636">+254 799 155 636</a>;</div>
+              <div><span class="prop">github</span>: <a class="val" href="https://github.com/ibeStephen" target="_blank" rel="noopener">github.com/ibeStephen</a>;</div>
+              <div><span class="prop">location</span>: <span class="val">Thika, Kenya (EAT, UTC+3)</span>;</div>
+              <div><span class="prop">availability</span>: <span class="val">can start immediately</span>;</div>
+            </div>
+            <div>}</div>
           </div>
-          <p class="stack">HTML · CSS · JavaScript · PHP · MySQL</p>
-        </li>
-        <li>
-          <div>
-            <h3>The Vault <span class="cat">Cly Technologies</span></h3>
-            <p>Website for a nightclub: events, gallery and contact pages, all loading content from one PHP backend. Built during my internship.</p>
-          </div>
-          <p class="stack">HTML · CSS · JavaScript · PHP · MySQL</p>
-        </li>
-        <li>
-          <div>
-            <h3>Malkan Nutritive Herbs <span class="cat">Client website</span></h3>
-            <p>A three-page storefront for a herbal products business in Maua, Meru. Customers order on the site and pay by M-Pesa through the Daraja API, or on delivery.</p>
-          </div>
-          <p class="stack">HTML · CSS · JavaScript · M-Pesa Daraja</p>
-        </li>
-        <li>
-          <div>
-            <h3>Smart Attendance <span class="cat">Full-stack · IoT</span></h3>
-            <p>An RFID attendance system that replaces paper registers. Students tap a card and the record lands in a web app straight away.</p>
-          </div>
-          <p class="stack">RFID · Web app</p>
-        </li>
-        <li>
-          <div>
-            <h3>Routine Builder <span class="cat">Mobile app</span></h3>
-            <p>A habit tracker for building routines that last. I scoped it in three phases, starting with a small MVP I can actually ship.</p>
-          </div>
-          <p class="stack">React Native · TypeScript · Expo</p>
-        </li>
-      </ul>
-      <p class="more">More on <a href="https://github.com/ibeStephen">my GitHub</a>.</p>
-    </section>
+          <form class="contact-form" id="contact-form" style="margin-top:28px">
+            <label>Your name<input name="name" autocomplete="name" required></label>
+            <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Message<textarea name="message" rows="5" required placeholder="Tell me a little about the role and the team."></textarea></label>
+            <div><button class="btn primary" type="submit">Open in my email app</button></div>
+            <p class="form-note">This form opens your email app with the message filled in. Nothing is sent from this page.</p>
+          </form>
+        </section>
 
-    <section id="experience" class="section reveal">
-      <h2>Experience</h2>
-      <ul class="roles stagger">
-        <li>
-          <p class="when">Now</p>
-          <div>
-            <h3>Industrial Intern, Cly Technologies</h3>
-            <p>I build client websites following the company&rsquo;s naming and database conventions.</p>
-            <p class="stack">HTML · CSS · JavaScript · PHP · MySQL</p>
+        <section class="pane readme" id="pane-readme" aria-label="Readme">
+          <p class="comment"># README.md</p>
+          <h2>Thanks for <span class="pink">stopping by</span></h2>
+          <div class="prose">
+            <p>This portfolio is styled after the editor I spend my days in. Plain HTML, CSS and JavaScript, no build step, hosted on GitHub Pages.</p>
+            <p>If you are hiring, the short version: React Native and TypeScript developer, four years of IT support, based in Thika, open to remote software roles and IT support roles around Thika and Nairobi, and I can start immediately.</p>
           </div>
-        </li>
-        <li>
-          <p class="when">Now</p>
-          <div>
-            <h3>Freelance React Native Developer, US client, remote</h3>
-            <p>Mobile app work shipped in small, steady releases with a remote team.</p>
-            <p class="stack">React Native · Expo · TypeScript</p>
+          <div class="quick-links">
+            <button type="button" data-goto="projects"><span>projects.js</span><span>Selected work</span></button>
+            <button type="button" data-goto="experience"><span>experience.ts</span><span>Where I have worked</span></button>
+            <button type="button" data-goto="skills"><span>skills.json</span><span>Skills and tools</span></button>
+            <a href="https://github.com/ibeStephen" target="_blank" rel="noopener"><span>github.com/ibeStephen</span><span>Code</span></a>
+            <a href="mailto:stephenkimanzi3022@gmail.com"><span>stephenkimanzi3022@gmail.com</span><span>Email</span></a>
           </div>
-        </li>
-        <li>
-          <p class="when">4 years</p>
-          <div>
-            <h3>IT Support</h3>
-            <p>Computer and laptop setup and troubleshooting, software installation and updates, printers and peripherals, Wi-Fi and basic LAN problems, structured cabling, backups, and training users on their tools. Comfortable with rotating shifts, including nights and weekends.</p>
-            <p class="stack">Windows · Wi-Fi / LAN · Structured cabling · Printers · Backups</p>
+          <div class="signoff">
+            <div>Built with HTML, CSS and JavaScript. Hosted on GitHub Pages.</div>
+            <div class="name">Stephen Kimanzi</div>
+            <div>Thika, Kenya</div>
           </div>
-        </li>
-        <li>
-          <p class="when">University</p>
-          <div>
-            <h3>Secretary General, Developer Club, Gretsa University</h3>
-            <p>Ran club administration and helped organise sessions for student developers.</p>
-          </div>
-        </li>
-      </ul>
+        </section>
 
-      <h3 class="subhead">Education</h3>
-      <p><strong>BSc Computer Science</strong>, Gretsa University, Thika.<br>
-      Cisco networking courses and HarvardX computer science courses, both in progress.</p>
-    </section>
+      </div>
+    </main>
+  </div>
 
-    <section id="how" class="section reveal">
-      <h2>How I work</h2>
-      <ul class="how-list stagger">
-        <li><strong>Small, steady releases.</strong> I&rsquo;d rather ship a small thing that works than a big thing that nearly does. Git-based workflow, frequent commits.</li>
-        <li><strong>Document as I go.</strong> Support taught me this: if it isn&rsquo;t written down, the next person starts from zero. That applies to code and to a fixed printer.</li>
-        <li><strong>Plain language with users.</strong> No jargon at someone whose machine just died before a deadline. Explain what happened, what I did, what to watch for.</li>
-        <li><strong>Remote-ready, shift-flexible.</strong> I already work with a US client across time zones, and I&rsquo;m fine with rotating day, night and weekend shifts for support roles.</li>
-      </ul>
-
-      <h3 class="subhead">Tools I reach for</h3>
-      <table class="tools">
-        <tbody>
-          <tr><th scope="row">Mobile</th><td>React Native, Expo, TypeScript</td></tr>
-          <tr><th scope="row">Web &amp; backend</th><td>JavaScript, HTML, CSS, PHP, Node.js, Express, REST APIs</td></tr>
-          <tr><th scope="row">Data</th><td>MongoDB, PostgreSQL, MySQL, Firebase, Supabase</td></tr>
-          <tr><th scope="row">IT support</th><td>Desktop/laptop setup &amp; troubleshooting, software installation, printers &amp; peripherals, Wi-Fi &amp; LAN, structured cabling, backups, user training</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section id="contact" class="section contact reveal">
-      <h2>Get in touch</h2>
-      <p>If you&rsquo;re hiring for a remote software role or an IT support role around Thika and Nairobi, I&rsquo;d like to hear from you. Tell me a little about the role and the team. Email is the fastest way to reach me, and I reply within a day or two.</p>
-      <p class="contact-big"><a href="mailto:stephenkimanzi3022@gmail.com">stephenkimanzi3022@gmail.com</a></p>
-      <p class="contact-actions">
-        <button type="button" id="copy-email">Copy email</button>
-        <a class="button-link" href="tel:+254799155636">Call +254 799 155 636</a>
-        <a class="button-link" href="https://github.com/ibeStephen">GitHub</a>
-      </p>
-      <p class="copy-note" id="copy-note" role="status" aria-live="polite"></p>
-      <p class="availability">Based in Thika, Kenya (EAT) · open to remote work worldwide · can start immediately.</p>
-    </section>
-
-    <footer>
-      <p>Stephen Kimanzi · Thika, Kenya · <span id="year">2026</span></p>
-      <p class="colophon">Built by hand with HTML, CSS and a little JavaScript. No trackers.</p>
-    </footer>
-  </main>
+  <footer class="statusbar">
+    <span>&#8916; main*</span>
+    <span class="hide-s">&#8635; 0&#8595; 0&#8593;</span>
+    <span class="hide-s" id="status-file">TypeScript React</span>
+    <span class="grow"></span>
+    <span class="hide-s">UTF-8</span>
+    <span class="hide-s">Spaces: 2</span>
+    <span id="clock">EAT<</span>
+  </footer>
 </div>
 
-<script src="script.js"></script>
+<div class="ask-panel" id="ask-panel" role="dialog" aria-label="Ask about Stephen">
+  <div class="ask-head"><span>&#10024; Ask about Stephen</span><button type="button" id="ask-close" aria-label="Close">&#10005;</button></div>
+  <div class="ask-body" id="ask-body">
+    <p>Pick a question. Answers come straight from this portfolio, no chatbot pretending to be me.</p>
+  </div>
+  <div class="ask-chips" id="ask-chips"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var FILES = [
+    { id: 'home', name: 'home.tsx', color: '#4fc3f7', lang: 'TypeScript React' },
+    { id: 'about', name: 'about.html', color: '#e34c26', lang: 'HTML' },
+    { id: 'projects', name: 'projects.js', color: '#f1e05a', lang: 'JavaScript' },
+    { id: 'skills', name: 'skills.json', color: '#dcdcaa', lang: 'JSON' },
+    { id: 'experience', name: 'experience.ts', color: '#3178c6', lang: 'TypeScript' },
+    { id: 'contact', name: 'contact.css', color: '#a074c4', lang: 'CSS' },
+    { id: 'readme', name: 'README.md', color: '#9a9a9a', lang: 'Markdown' }
+  ];
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var editor = document.getElementById('editor');
+  var tabbar = document.getElementById('tabbar');
+  var fileList = document.getElementById('file-list');
+  var breadcrumb = document.getElementById('breadcrumb');
+  var statusFile = document.getElementById('status-file');
+  var current = 'home';
+
+  FILES.forEach(function (f) {
+    var tab = document.createElement('button');
+    tab.type = 'button';
+    tab.className = 'tab';
+    tab.dataset.file = f.id;
+    tab.setAttribute('role', 'tab');
+    tab.innerHTML = '<span class="dot" style="background:' + f.color + '"></span>' + f.name;
+    tab.addEventListener('click', function () { openFile(f.id); });
+    tabbar.appendChild(tab);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'file-btn';
+    btn.dataset.file = f.id;
+    btn.innerHTML = '<span class="dot" style="background:' + f.color + '"></span>' + f.name;
+    btn.addEventListener('click', function () { openFile(f.id); });
+    fileList.appendChild(btn);
+  });
+
+  function openFile(id) {
+    current = id;
+    var file = FILES.filter(function (f) { return f.id === id; })[0];
+    FILES.forEach(function (f) {
+      var pane = document.getElementById('pane-' + f.id);
+      if (pane) pane.classList.toggle('active', f.id === id);
+    });
+    tabbar.querySelectorAll('.tab').forEach(function (t) {
+      var on = t.dataset.file === id;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    });
+    fileList.querySelectorAll('.file-btn').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.file === id);
+    });
+    breadcrumb.innerHTML = 'stephen-kimanzi &gt; src &gt; <b>' + file.name + '</b>';
+    statusFile.textContent = file.lang;
+    editor.scrollTop = 0;
+    observeReveals();
+    if (window.history && history.replaceState) history.replaceState(null, '', '#' + id);
+  }
+
+  document.querySelectorAll('[data-goto]').forEach(function (el) {
+    el.addEventListener('click', function () { openFile(el.dataset.goto); });
+  });
+
+  var observer = null;
+  function observeReveals() {
+    var items = document.querySelectorAll('#pane-' + current + ' .reveal:not(.in)');
+    if (reduced || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    if (observer) observer.disconnect();
+    observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); }
+      });
+    }, { root: editor, threshold: 0.12 });
+    items.forEach(function (el) { observer.observe(el); });
+  }
+
+  /* Typewriter */
+  var phrases = [
+    'Building mobile apps',
+    'Keeping systems running',
+    'Building MindLink',
+    'Supporting users in Thika and Nairobi'
+  ];
+  var tw = document.getElementById('typewriter');
+  if (reduced) {
+    tw.textContent = phrases[0];
+  } else {
+    var pi = 0, ci = 0, deleting = false;
+    (function tick() {
+      var phrase = phrases[pi];
+      ci += deleting ? -1 : 1;
+      tw.textContent = phrase.slice(0, ci);
+      var wait = deleting ? 34 : 68;
+      if (!deleting && ci === phrase.length) { wait = 1900; deleting = true; }
+      else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; wait = 420; }
+      setTimeout(tick, wait);
+    })();
+  }
+
+  /* Live clock, Nairobi time */
+  var clock = document.getElementById('clock');
+  function updateClock() {
+    try {
+      clock.textContent = new Date().toLocaleTimeString('en-GB', {
+        timeZone: 'Africa/Nairobi', hour: '2-digit', minute: '2-digit', second: '2-digit'
+      }) + ' EAT';
+    } catch (e) {
+      clock.textContent = new Date().toLocaleTimeString('en-GB');
+    }
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  /* Contact form: compose in the visitor email app, nothing sent from page */
+  var form = document.getElementById('contact-form');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var name = form.name.value.trim();
+    var email = form.email.value.trim();
+    var message = form.message.value.trim();
+    var subject = encodeURIComponent('Portfolio enquiry from ' + name);
+    var body = encodeURIComponent(message + '\n\nFrom: ' + name + ' (' + email + ')');
+    window.location.href = 'mailto:stephenkimanzi3022@gmail.com?subject=' + subject + '&body=' + body;
+  });
+
+  /* Ask about Stephen: preset answers from portfolio facts */
+  var QA = [
+    { q: 'What does Stephen do?', a: 'He builds mobile apps with React Native and TypeScript, with Node.js backends. He also does IT support, four years of it. Right now he is an industrial intern at Cly Technologies and freelances for a US client.' },
+    { q: 'Is he available?', a: 'Yes. He is open to remote software roles, or IT support roles around Thika and Nairobi. He can start immediately and is comfortable with rotating shifts.' },
+    { q: 'What is MindLink?', a: 'His flagship project: a mental wellness app where Mia, an AI companion, answers using your logged mood, sleep and journal data. It is in development and not on the app stores yet.' },
+    { q: 'How do I reach him?', a: 'Email stephenkimanzi3022@gmail.com or call +254 799 155 636. His code is at github.com/ibeStephen.' }
+  ];
+  var panel = document.getElementById('ask-panel');
+  var askBody = document.getElementById('ask-body');
+  var askChips = document.getElementById('ask-chips');
+  QA.forEach(function (item) {
+    var chip = document.createElement('button');
+    chip.type = 'button';
+    chip.textContent = item.q;
+    chip.addEventListener('click', function () {
+      askBody.innerHTML = '<p class="q">' + item.q + '</p><p>' + item.a + '</p>';
+    });
+    askChips.appendChild(chip);
+  });
+  var askOpen = document.getElementById('ask-open');
+  if (askOpen) askOpen.addEventListener('click', function () { panel.classList.toggle('open'); });
+  document.getElementById('ask-close').addEventListener('click', function () { panel.classList.remove('open'); });
+
+  /* Keyboard: Ctrl/Cmd + number keys switch files, like editor tabs */
+  document.addEventListener('keydown', function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && /^[1-7]$/.test(ev.key)) {
+      ev.preventDefault();
+      openFile(FILES[Number(ev.key) - 1].id);
+    }
+    if (ev.key === 'Escape') panel.classList.remove('open');
+  });
+
+  var start = (window.location.hash || '').replace('#', '');
+  openFile(FILES.some(function (f) { return f.id === start; }) ? start : 'home');
+})();
+
+</script>
 </body>
 </html>

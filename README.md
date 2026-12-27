@@ -1,19 +1,13 @@
-# Stephen Kimanzi, Portfolio
+# Stephen Kimanzi, portfolio
 
-My personal portfolio. I'm a software developer in Thika, Kenya, mostly React Native and TypeScript, plus IT support.
+My portfolio, styled after the editor I spend my days in.
 
-**Live:** https://ibestephen.github.io/stephen-portfolio/
+Plain HTML, CSS and JavaScript. No build step. Hosted on GitHub Pages:
+https://ibestephen.github.io/stephen-portfolio/
 
-## About this site
+React Native developer and IT support practitioner in Thika, Kenya.
+Building MindLink. Open to remote software roles, and IT support roles
+around Thika and Nairobi.
 
-Plain HTML, CSS and a little JavaScript. No build step, no framework. GitHub Pages serves the files as they are. Fonts are Newsreader and Inter from Google Fonts.
-
-- `index.html`: the page
-- `styles.css`: all the styling
-- `script.js`: footer year, copy-email button, gentle scroll reveal
-
-## Contact
-
-- Email: stephenkimanzi3022@gmail.com
-- Phone: +254 799 155 636
 - GitHub: https://github.com/ibeStephen
+- Email: stephenkimanzi3022@gmail.com
