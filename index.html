@@ -3,258 +3,196 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stephen Kimanzi — React Native Developer & IT Support Specialist</title>
-<meta name="description" content="Stephen Kimanzi builds mobile apps and the backends behind them. React Native, Expo and TypeScript specialist in Thika, Kenya — also offering hands-on IT support. Creator of MindLink, an AI mental-wellness companion.">
-<meta name="author" content="Stephen Kimanzi">
+<title>Stephen Kimanzi — Software Developer &amp; IT Support, Thika</title>
+<meta name="description" content="Stephen Kimanzi is a software developer in Thika, Kenya. He builds mobile apps with React Native and TypeScript, the backends behind them, and does IT support. BSc Computer Science, Gretsa University.">
+<meta property="og:title" content="Stephen Kimanzi — Software Developer &amp; IT Support">
+<meta property="og:description" content="React Native and TypeScript developer in Thika, Kenya. Currently an industrial intern at Cly Technologies and freelancing for a US client.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Stephen Kimanzi — React Native Developer & IT Support Specialist">
-<meta property="og:description" content="I build mobile apps and the backends behind them. Creator of MindLink. Based in Thika, Kenya — open to remote software roles and local IT support roles.">
 <meta property="og:url" content="https://ibestephen.github.io/stephen-portfolio/">
 <meta property="og:image" content="https://avatars.githubusercontent.com/u/236579749?v=4">
-<meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#07120d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307120d'/%3E%3Cpath d='M18 44c6-14 10-20 14-20s8 6 14 20' stroke='%232dd4bf' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='20' r='4' fill='%235eead4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2314532d'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' fill='%23faf7f0' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = { theme: { extend: {
-  colors: { ink:'#07120d', pine:'#0b1a14', moss:'#10241b', teal2:'#2dd4bf', mint:'#5eead4', cream:'#e8f3ee', sage:'#9db8ab' },
-  fontFamily: { display:['Fraunces','serif'], sans:['Inter','system-ui','sans-serif'], mono:['JetBrains Mono','monospace'] }
-}}};
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-ink text-cream font-sans antialiased overflow-x-hidden">
-<a class="skip-link" href="#main">Skip to content</a>
-<div id="cursor-glow" aria-hidden="true"></div>
-<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+<body>
+<a class="skip" href="#work">Skip to work</a>
 
-<header class="fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-ink/70 border-b border-white/5">
-  <nav class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between" aria-label="Main">
-    <a href="#top" class="flex items-center gap-3 group">
-      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64" class="w-8 h-8"><rect width="64" height="64" rx="14" fill="#0b1a14"/><path d="M18 44c6-14 10-20 14-20s8 6 14 20" stroke="#2dd4bf" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="32" cy="20" r="4" fill="#5eead4"/></svg></span>
-      <span class="font-display font-bold text-lg tracking-tight">Stephen Kimanzi</span>
-      <span class="hidden md:inline text-xs font-mono text-sage">@ibeStephen</span>
-    </a>
-    <div class="hidden lg:flex items-center gap-8 text-sm font-medium text-sage">
-      <a class="nav-link" href="#work">Work</a><a class="nav-link" href="#services">Services</a>
-      <a class="nav-link" href="#support">IT Support</a><a class="nav-link" href="#about">About</a>
-      <a class="nav-link" href="#journey">Journey</a>
-    </div>
-    <div class="flex items-center gap-3">
-      <span class="hidden sm:inline-flex items-center gap-2 text-xs font-semibold text-mint bg-teal2/10 border border-teal2/25 rounded-full px-3 py-1.5"><span class="pulse-dot"></span>Taking on new projects</span>
-      <a href="#contact" class="btn-primary !py-2 !px-4 text-sm">Hire me</a>
-      <button id="menuBtn" class="lg:hidden p-2 rounded-lg border border-white/10" aria-label="Open menu" aria-expanded="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
-  </nav>
-  <div id="mobileMenu" class="hidden lg:hidden border-t border-white/5 bg-ink/95 px-6 py-4 flex flex-col gap-3 text-sage font-medium">
-    <a href="#work">Work</a><a href="#services">Services</a><a href="#support">IT Support</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#contact" class="text-mint">Contact</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">Stephen Kimanzi</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
 </header>
 
-<main id="main">
-<!-- HERO -->
-<section id="top" class="relative min-h-screen flex items-center pt-28 pb-20">
-  <canvas id="heroCanvas" aria-hidden="true"></canvas>
-  <div class="orb orb-a" aria-hidden="true"></div><div class="orb orb-b" aria-hidden="true"></div><div class="grid-overlay" aria-hidden="true"></div>
-  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-14 items-center w-full">
-    <div class="lg:col-span-7">
-      <p class="hero-in eyebrow"><span class="eyebrow-line"></span>Thika, Kenya · EAT · Open to remote &amp; on-site</p>
-      <h1 class="hero-in font-display font-bold leading-[0.98] tracking-tight text-[clamp(2.9rem,7.5vw,5.6rem)] mt-6">
-        I build <em class="grad-text not-italic font-display italic">mobile apps</em><br>
-        and the backends<br>behind them.
-      </h1>
-      <p class="hero-in mt-7 text-lg sm:text-xl text-sage max-w-xl leading-relaxed">
-        I’m <strong class="text-cream font-semibold">Stephen Kimanzi</strong>, a React Native, Expo &amp; TypeScript specialist.
-        I design, build and ship full-stack products — from the interface down to the database — and I keep people’s
-        computers, networks and tools working while I’m at it.
-      </p>
-      <div class="hero-in mt-9 flex flex-wrap gap-4">
-        <a href="#work" class="btn-primary">See my work
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#contact" class="btn-ghost">Start a conversation</a>
+<main id="top" class="wrap">
+
+  <section class="intro reveal">
+    <img class="avatar" src="https://avatars.githubusercontent.com/u/236579749?v=4" alt="Photo of Stephen Kimanzi" width="84" height="84">
+    <h1>Hi, I&rsquo;m Stephen. I build mobile apps and the backends behind them.</h1>
+    <p class="lede">I&rsquo;m a software developer in Thika, Kenya. Most of my work is React Native and TypeScript, with Node.js APIs behind it. I also do IT support — setting up machines, fixing network problems, helping people get unstuck.</p>
+    <p>Right now I&rsquo;m an industrial intern at Cly Technologies, where I build client websites, and I freelance in React Native for a client in the US. I finished a BSc in Computer Science at Gretsa University (GPA 3.57).</p>
+    <p class="status">I&rsquo;m looking for my next role — remote software work, or IT support around Thika and Nairobi. I can start immediately.</p>
+    <p class="contact-line">
+      <a href="mailto:stephenkimanzi3022@gmail.com">stephenkimanzi3022@gmail.com</a>
+      <span aria-hidden="true">·</span>
+      <a href="tel:+254799155636">+254 799 155 636</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/ibeStephen">GitHub</a>
+    </p>
+  </section>
+
+  <section id="work" class="section reveal">
+    <h2>Selected work</h2>
+
+    <article class="featured">
+      <div class="featured-text">
+        <p class="kicker">Flagship project · in development</p>
+        <h3>MindLink</h3>
+        <p>MindLink is a mental-wellness app I&rsquo;m building on my own. Its assistant, Mia, answers using what you&rsquo;ve actually logged — your mood, your sleep, your journal entries — instead of generic advice. It has ten screens, including mood tracking, journaling, medication reminders and a sleep module.</p>
+        <p>The backend is Node.js and Express on MongoDB Atlas, with JWT authentication and refresh-token rotation. Mia runs on OpenAI&rsquo;s GPT-4o. There are Jest tests on the backend.</p>
+        <p>It isn&rsquo;t on the app stores yet. The sleep screen still shows sample data while I finish wiring it to the backend. Next step is a Play Store release.</p>
+        <p class="stack">React Native · Expo · TypeScript · Node.js · Express · MongoDB Atlas · GPT-4o · Jest</p>
+        <p><a href="https://github.com/ibeStephen/mindlink">github.com/ibeStephen/mindlink</a></p>
       </div>
-      <div class="hero-in mt-11 flex items-center gap-4">
-        <img src="https://avatars.githubusercontent.com/u/236579749?v=4" alt="Portrait of Stephen Kimanzi" class="w-14 h-14 rounded-2xl border-2 border-teal2/40 object-cover" width="56" height="56">
-        <div class="text-sm leading-snug">
-          <p class="font-semibold">Industrial intern at Cly Technologies</p>
-          <p class="text-sage">Also freelancing in React Native for a US-based client</p>
-        </div>
-      </div>
-    </div>
-    <div class="lg:col-span-5 hero-in">
-      <div class="phone-wrap" aria-label="Stylised preview of the MindLink app chat with Mia">
-        <div class="phone float-slow">
-          <div class="phone-notch"></div>
-          <div class="phone-screen">
-            <div class="flex items-center justify-between px-5 pt-6">
-              <div><p class="text-[11px] text-sage font-mono">Good evening</p><p class="font-display italic text-lg">How are you, really?</p></div>
-              <span class="w-9 h-9 rounded-full bg-teal2/15 border border-teal2/30 grid place-items-center text-mint font-display italic">M</span>
-            </div>
-            <div class="px-5 mt-5 space-y-3 text-[13px] leading-snug">
-              <div class="chat-bubble chat-user">Exams are close and I barely slept.</div>
-              <div class="chat-bubble chat-mia"><span class="text-mint font-semibold">Mia · </span>I saw your sleep dipped this week. Let’s slow things down together — two minutes of breathing first?</div>
-              <div class="breath-card">
-                <div class="breath-ring"><span></span></div>
-                <div><p class="font-semibold text-[13px]">Box breathing</p><p class="text-sage text-[11px]">4 · 4 · 4 · 4 — tap to begin</p></div>
-              </div>
-              <div class="flex gap-2 pt-1">
-                <span class="mood-chip">😔 Low</span><span class="mood-chip mood-active">😐 Okay</span><span class="mood-chip">🙂 Good</span>
-              </div>
-            </div>
-            <div class="phone-tabs"><span class="tab-active">Home</span><span>Chat</span><span>Sleep</span><span>Journal</span><span>Profile</span></div>
-          </div>
-        </div>
-        <div class="float-badge badge-1"><span class="text-mint font-bold">MindLink</span><span class="text-sage"> · AI wellness companion</span></div>
-        <div class="float-badge badge-2"><span class="font-mono text-mint">GPT-4o</span><span class="text-sage"> + your mood &amp; sleep data</span></div>
-      </div>
-    </div>
-  </div>
-  <a href="#work" class="scroll-hint" aria-label="Scroll to work"><span></span></a>
-</section>
-
-<!-- MARQUEE -->
-<div class="marquee-band" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
-
-<!-- STATS -->
-<section class="relative py-16">
-  <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-2 lg:grid-cols-4 gap-5">
-    <div class="stat-card reveal"><p class="stat-num"><span data-count="3.57" data-decimals="2">0</span></p><p class="stat-label">BSc Computer Science GPA<br><span>Gretsa University</span></p></div>
-    <div class="stat-card reveal"><p class="stat-num"><span data-count="4">0</span><span class="text-teal2"> yrs</span></p><p class="stat-label">Hands-on IT support<br><span>desktops, networks, users</span></p></div>
-    <div class="stat-card reveal"><p class="stat-num"><span data-count="10">0</span></p><p class="stat-label">Screens in MindLink<br><span>designed &amp; built solo</span></p></div>
-    <div class="stat-card reveal"><p class="stat-num"><span data-count="6">0</span><span class="text-teal2">+</span></p><p class="stat-label">Products &amp; client sites<br><span>mobile, web &amp; IoT</span></p></div>
-  </div>
-</section>
-
-<!-- WORK -->
-<section id="work" class="relative py-24">
-  <div class="max-w-7xl mx-auto px-5 sm:px-8">
-    <p class="eyebrow reveal"><span class="eyebrow-line"></span>Selected work</p>
-    <h2 class="section-title reveal">Products I’ve <em class="grad-text">designed, built</em> &amp; shipped</h2>
-
-    <!-- Flagship -->
-    <article class="flagship reveal mt-14">
-      <div class="flagship-glow" aria-hidden="true"></div>
-      <div class="grid lg:grid-cols-2 gap-12 items-center relative">
-        <div>
-          <p class="tag-row"><span class="tag tag-hot">Flagship</span><span class="tag">Full-stack · AI</span><span class="tag">In development</span></p>
-          <h3 class="font-display text-4xl sm:text-5xl font-bold mt-5">MindLink</h3>
-          <p class="mt-5 text-sage text-lg leading-relaxed">An AI-powered mental-wellness companion I founded and built solo. Its assistant, <strong class="text-cream">Mia</strong>, doesn’t give generic advice — she replies using what you actually logged: your mood, your sleep and your journal entries, and she acts, offering inline breathing exercises when you need them.</p>
-          <ul class="feature-list mt-7">
-            <li><strong>Ten screens</strong> — Welcome, Onboarding, Login, Home, Chat, Sleep, Journal, Mood Tracker, Medication, Profile — in a calm, dark forest-green design.</li>
-            <li><strong>Backend</strong> — Node.js &amp; Express API on MongoDB Atlas, JWT auth with refresh-token rotation.</li>
-            <li><strong>AI layer</strong> — a dedicated Mia service turns your data into context for OpenAI GPT-4o.</li>
-            <li><strong>Reminders</strong> — Expo push notifications with a scheduler for check-ins and medication.</li>
-            <li><strong>Quality</strong> — Jest tests across the backend. Sleep currently runs on clearly-labelled sample data.</li>
-          </ul>
-          <p class="mt-6 text-sage">Next on the roadmap: Play Store release, hospital integration, deeper sleep &amp; wellness modules.</p>
-          <div class="chip-row mt-7"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Node.js</span><span>Express</span><span>MongoDB Atlas</span><span>GPT-4o</span><span>JWT</span><span>Jest</span></div>
-          <a class="btn-primary mt-8" href="https://github.com/ibeStephen/mindlink" target="_blank" rel="noopener">View on GitHub
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-        </div>
-        <div class="flagship-visual" aria-hidden="true">
-          <div class="mini-phone mp-1"><p class="mp-title">Mood</p><div class="mood-bars"><i style="--h:45%"></i><i style="--h:62%"></i><i style="--h:38%"></i><i style="--h:78%"></i><i style="--h:70%"></i><i style="--h:88%"></i><i style="--h:82%"></i></div><p class="mp-sub">This week · trending up</p></div>
-          <div class="mini-phone mp-2"><p class="mp-title">Sleep</p><div class="sleep-ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="ring-bg"/><circle cx="40" cy="40" r="34" class="ring-fg"/></svg><span>7h 12m</span></div><p class="mp-sub">Sample data preview</p></div>
-          <div class="mini-phone mp-3"><p class="mp-title">Journal</p><div class="journal-lines"><i></i><i></i><i class="short"></i><i></i><i class="shorter"></i></div><p class="mp-sub">Private · on your device</p></div>
+      <div class="phone" role="img" aria-label="Preview of the MindLink app: a chat with Mia, the in-app assistant">
+        <div class="phone-screen">
+          <div class="phone-bar"><span>MindLink</span><span class="phone-time">9:41</span></div>
+          <p class="chat-date">Tuesday evening</p>
+          <div class="bubble bubble-mia">Evening, Stephen. You logged a rough night&rsquo;s sleep and a low mood this morning. How are you feeling now?</div>
+          <div class="bubble bubble-user">Better. Work was busy but okay.</div>
+          <div class="bubble bubble-mia">Good to hear. Want a two-minute breathing exercise before bed, or shall we just note today in your journal?</div>
+          <div class="chat-actions"><span>Breathe</span><span>Journal</span></div>
+          <div class="phone-input">Message Mia…</div>
         </div>
       </div>
     </article>
 
-    <!-- Project grid -->
-    <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6 mt-8" id="projectGrid"></div>
-    <p class="reveal mt-10 text-center"><a class="btn-ghost" href="https://github.com/ibeStephen" target="_blank" rel="noopener">All repositories on GitHub ↗</a></p>
-  </div>
-</section>
+    <ul class="project-list">
+      <li>
+        <div>
+          <h3>Thika Prestige Motors</h3>
+          <p>A vehicle-inventory website with a secure admin panel for a car dealer in Thika. I handled it from requirements to handover.</p>
+        </div>
+        <p class="meta">Client website<br>HTML · CSS · JavaScript · PHP · MySQL</p>
+      </li>
+      <li>
+        <div>
+          <h3>The Vault</h3>
+          <p>Website for a nightclub — events, gallery and contact pages, all loading content from one PHP backend. Built during my internship at Cly Technologies.</p>
+        </div>
+        <p class="meta">Cly Technologies<br>HTML · CSS · JavaScript · PHP · MySQL</p>
+      </li>
+      <li>
+        <div>
+          <h3>Malkan Nutritive Herbs</h3>
+          <p>A three-page storefront for a herbal products business in Maua, Meru. Customers order on the site and pay by M-Pesa through the Daraja API, or on delivery.</p>
+        </div>
+        <p class="meta">Client website<br>HTML · CSS · JavaScript · M-Pesa Daraja</p>
+      </li>
+      <li>
+        <div>
+          <h3>Smart Attendance</h3>
+          <p>An RFID attendance system that replaces paper registers. Students tap a card, the record lands in a web app straight away.</p>
+        </div>
+        <p class="meta">Full-stack · IoT<br>RFID · Web app</p>
+      </li>
+      <li>
+        <div>
+          <h3>Routine Builder</h3>
+          <p>A habit tracker for building routines that last. I scoped it in three phases, starting with a small MVP I can actually ship.</p>
+        </div>
+        <p class="meta">Mobile app<br>React Native · TypeScript · Expo</p>
+      </li>
+    </ul>
+    <p class="more">More on <a href="https://github.com/ibeStephen">my GitHub</a>.</p>
+  </section>
 
-<!-- SERVICES -->
-<section id="services" class="relative py-24 bg-pine/60 border-y border-white/5">
-  <div class="max-w-7xl mx-auto px-5 sm:px-8">
-    <p class="eyebrow reveal"><span class="eyebrow-line"></span>What I do</p>
-    <h2 class="section-title reveal">One person, <em class="grad-text">end to end</em></h2>
-    <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6 mt-14" id="serviceGrid"></div>
-  </div>
-</section>
+  <section id="experience" class="section reveal">
+    <h2>Experience</h2>
+    <ul class="roles">
+      <li>
+        <p class="role-when">Now</p>
+        <div>
+          <h3>Industrial Intern — Cly Technologies</h3>
+          <p>I build client websites with HTML, CSS, JavaScript, PHP and MySQL, following the company&rsquo;s naming and database conventions.</p>
+        </div>
+      </li>
+      <li>
+        <p class="role-when">Now</p>
+        <div>
+          <h3>Freelance React Native Developer — US client, remote</h3>
+          <p>Mobile app work in React Native and TypeScript, shipped in small, steady releases with a remote team.</p>
+        </div>
+      </li>
+      <li>
+        <p class="role-when">4 years</p>
+        <div>
+          <h3>IT Support</h3>
+          <p>Computer and laptop setup and troubleshooting, software installation and updates, printers and peripherals, Wi-Fi and basic LAN problems, structured cabling, backups, and training users on their tools. I&rsquo;m comfortable with rotating shifts, including nights and weekends.</p>
+        </div>
+      </li>
+      <li>
+        <p class="role-when">University</p>
+        <div>
+          <h3>Secretary General — Developer Club, Gretsa University</h3>
+          <p>Ran club administration and helped organise sessions for student developers.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
 
-<!-- IT SUPPORT -->
-<section id="support" class="relative py-24">
-  <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-14 items-start">
-    <div>
-      <p class="eyebrow reveal"><span class="eyebrow-line"></span>IT support &amp; ICT</p>
-      <h2 class="section-title reveal">The person staff call<br>when <em class="grad-text">it breaks</em></h2>
-      <p class="reveal mt-6 text-sage text-lg leading-relaxed">Alongside software, I bring four years of practical IT support: setting up workstations, fixing what’s broken, keeping networks alive and training users until the tools feel easy. Based in Thika, available on-site around Thika, Kiambu and Nairobi — comfortable with rotating shifts, and I can start immediately.</p>
-      <div class="reveal mt-8 terminal" aria-label="Stylised support terminal">
-        <div class="terminal-bar"><i></i><i></i><i></i><span>support — stephen@thika</span></div>
-        <pre id="terminalBody"></pre>
+  <section id="skills" class="section reveal">
+    <h2>Skills</h2>
+    <div class="skill-groups">
+      <div>
+        <h3>Mobile &amp; web</h3>
+        <p>React Native, Expo, TypeScript, JavaScript, HTML, CSS, PHP</p>
+      </div>
+      <div>
+        <h3>Backend &amp; data</h3>
+        <p>Node.js, Express, REST APIs, MongoDB, PostgreSQL, MySQL, Firebase, Supabase</p>
+      </div>
+      <div>
+        <h3>IT support</h3>
+        <p>Desktop and laptop setup, troubleshooting, software installation, printers and peripherals, Wi-Fi and LAN, structured cabling, backups, user support and training, documentation</p>
+      </div>
+      <div>
+        <h3>Currently learning</h3>
+        <p>Cisco networking courses and HarvardX computer science courses, both in progress</p>
       </div>
     </div>
-    <div class="grid sm:grid-cols-2 gap-5" id="supportGrid"></div>
-  </div>
-</section>
+  </section>
 
-<!-- ABOUT / SKILLS -->
-<section id="about" class="relative py-24 bg-pine/60 border-y border-white/5">
-  <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-14">
-    <div class="lg:col-span-5">
-      <p class="eyebrow reveal"><span class="eyebrow-line"></span>About</p>
-      <h2 class="section-title reveal">Owning the product,<br><em class="grad-text">honestly</em></h2>
-      <p class="reveal mt-6 text-sage text-lg leading-relaxed">I’m a software developer with a BSc in Computer Science (Gretsa University, GPA 3.57) and a freelance React Native practice. I like owning a product end to end: the screens people tap, the API behind them, and the data model that keeps it all honest.</p>
-      <p class="reveal mt-4 text-sage text-lg leading-relaxed">Right now I’m an industrial intern at Cly Technologies, building client websites, while freelancing for a US-based client and learning on the side through Cisco and HarvardX courses. At Gretsa I served as Secretary General of the Developer Club.</p>
-      <div class="reveal mt-8 flex flex-wrap gap-3">
-        <span class="pill">🎓 BSc Computer Science · 3.57</span><span class="pill">🌍 Remote-ready · EAT</span><span class="pill">⚡ Can start immediately</span>
-      </div>
-    </div>
-    <div class="lg:col-span-7">
-      <div class="reveal skill-panel">
-        <h3 class="font-display text-2xl font-bold">Core stack</h3>
-        <div id="skillBars" class="mt-7 space-y-5"></div>
-        <h3 class="font-display text-2xl font-bold mt-12">Also in the toolbox</h3>
-        <div class="chip-row mt-5" id="toolboxChips"></div>
-      </div>
-    </div>
-  </div>
-</section>
+  <section class="section reveal">
+    <h2>Education</h2>
+    <p><strong>BSc Computer Science</strong> — Gretsa University, Thika. GPA 3.57.</p>
+  </section>
 
-<!-- JOURNEY -->
-<section id="journey" class="relative py-24">
-  <div class="max-w-5xl mx-auto px-5 sm:px-8">
-    <p class="eyebrow reveal"><span class="eyebrow-line"></span>Journey</p>
-    <h2 class="section-title reveal">How I got <em class="grad-text">here</em></h2>
-    <ol class="timeline mt-14" id="timeline"></ol>
-  </div>
-</section>
+  <section id="contact" class="section contact reveal">
+    <h2>Get in touch</h2>
+    <p>If you&rsquo;re hiring for a remote software role or an IT support role around Thika and Nairobi, I&rsquo;d like to hear from you. Email is the fastest way to reach me.</p>
+    <p class="contact-big"><a href="mailto:stephenkimanzi3022@gmail.com">stephenkimanzi3022@gmail.com</a></p>
+    <p>
+      <button type="button" id="copy-email">Copy email</button>
+      <a class="button-link" href="tel:+254799155636">Call +254 799 155 636</a>
+      <a class="button-link" href="https://github.com/ibeStephen">GitHub</a>
+    </p>
+    <p class="copy-note" id="copy-note" role="status" aria-live="polite"></p>
+  </section>
 
-<!-- CONTACT -->
-<section id="contact" class="relative py-28 overflow-hidden">
-  <div class="orb orb-c" aria-hidden="true"></div>
-  <div class="relative max-w-4xl mx-auto px-5 sm:px-8 text-center">
-    <p class="eyebrow justify-center reveal"><span class="eyebrow-line"></span>Contact</p>
-    <h2 class="reveal font-display font-bold leading-[1.02] tracking-tight text-[clamp(2.4rem,6vw,4.4rem)] mt-6">Let’s build something<br><em class="grad-text">people actually use.</em></h2>
-    <p class="reveal mt-6 text-sage text-lg max-w-2xl mx-auto">Open to remote software roles, local IT support / ICT roles, and freelance mobile or web projects. I reply fast — and I can start immediately.</p>
-    <div class="reveal mt-10 flex flex-wrap justify-center gap-4">
-      <a class="btn-primary" href="mailto:stephenkimanzi3022@gmail.com">Email me</a>
-      <button class="btn-ghost" id="copyEmail" type="button">Copy email</button>
-      <a class="btn-ghost" href="tel:+254799155636">Call +254 799 155 636</a>
-      <a class="btn-ghost" href="https://github.com/ibeStephen" target="_blank" rel="noopener">GitHub ↗</a>
-    </div>
-    <p class="reveal mt-6 text-sm text-sage font-mono" id="copyStatus" role="status" aria-live="polite"></p>
-  </div>
-</section>
 </main>
 
-<footer class="border-t border-white/5 py-10">
-  <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-sage">
-    <p>© <span id="year"></span> Stephen Kimanzi · Thika, Kenya</p>
-    <p class="font-mono text-xs">React Native · Expo · TypeScript · Node.js</p>
-    <a href="#top" class="nav-link">Back to top ↑</a>
-  </div>
+<footer class="wrap">
+  <p>Stephen Kimanzi · Thika, Kenya (EAT) · <span id="year">2026</span></p>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
