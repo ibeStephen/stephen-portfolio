@@ -1,4 +1,4 @@
-/* Stephen Kimanzi — portfolio
+/* Stephen Kimanzi, portfolio
    Small things only: scroll reveal, scrollspy, short/long bio, copy email, year. */
 (function () {
   "use strict";
@@ -36,7 +36,7 @@
     copyBtn.addEventListener("click", function () {
       navigator.clipboard.writeText("stephenkimanzi3022@gmail.com").then(
         function () { if (copyNote) copyNote.textContent = "Email copied."; },
-        function () { if (copyNote) copyNote.textContent = "Could not copy — the address is above."; }
+        function () { if (copyNote) copyNote.textContent = "Could not copy. The address is above."; }
       );
     });
   } else if (copyBtn) {
