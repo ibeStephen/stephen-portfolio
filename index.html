@@ -223,6 +223,112 @@ form.contact-form input:focus,form.contact-form textarea:focus{outline:none;bord
   .caret{animation:none}
 }
 
+
+/* === Added: full VS Code behaviour === */
+.search-pill{cursor:pointer;font-family:var(--mono)}
+.search-pill:hover{border-color:#888;color:#fff}
+.menubar{position:relative;overflow:visible}
+.menubar>button{padding:3px 9px;border-radius:4px;white-space:nowrap;color:#ccc;font-size:12.5px}
+.menubar>button:hover,.menubar>button.open{background:#454545;color:#fff}
+.menu-drop{position:absolute;top:100%;background:#252526;border:1px solid #454545;border-radius:8px;box-shadow:0 14px 40px rgba(0,0,0,.55);padding:6px;min-width:230px;z-index:80;display:none}
+.menu-drop.open{display:block}
+.menu-drop button{display:flex;justify-content:space-between;gap:24px;width:100%;text-align:left;padding:7px 10px;border-radius:5px;font-size:13px;color:#ddd}
+.menu-drop button:hover{background:#094771;color:#fff}
+.menu-drop kbd{color:#999;font-family:var(--mono);font-size:11px}
+.menu-drop hr{border:none;border-top:1px solid #3a3a3a;margin:5px 4px}
+.rail button{cursor:pointer}
+.side-panel{display:none}
+.side-panel.active{display:block}
+.explorer .src{cursor:pointer;user-select:none}
+.explorer .src:hover{color:#fff}
+.file-btn .badge{flex:none;width:20px;height:20px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;color:#111}
+.tab .badge{width:17px;height:17px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:700;color:#111;flex:none}
+.tab .close{margin-left:2px;width:18px;height:18px;border-radius:4px;color:#999;font-size:12px;line-height:1;display:inline-flex;align-items:center;justify-content:center;opacity:0}
+.tab:hover .close,.tab.active .close{opacity:1}
+.tab .close:hover{background:#454545;color:#fff}
+.resume-entry{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:5px 16px 5px 44px;color:#c9c9c9;font-size:13.5px}
+.resume-entry:hover{background:#2a2d2e;color:#fff;text-decoration:none}
+.branch-line{padding:10px 16px 0;color:var(--muted);font-size:12px}
+.panel-pad{padding:0 14px}
+.panel-pad p{color:var(--muted);font-size:12.5px;margin-bottom:12px}
+.panel-input{width:100%;background:#2a2a2a;border:1px solid #454545;border-radius:5px;color:#fff;font-family:var(--mono);font-size:13px;padding:8px 10px;margin-bottom:12px}
+.panel-input:focus{outline:none;border-color:var(--status)}
+.result-btn{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:6px;color:#ddd;font-size:13px}
+.result-btn:hover{background:#2a2d2e}
+.result-btn small{display:block;color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.repo-row,.ext-row{padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;background:#232323}
+.repo-row a{font-size:13px}
+.repo-row p,.ext-row p{color:var(--muted);font-size:12px;margin:4px 0 0}
+.ext-row{display:flex;gap:10px;align-items:flex-start}
+.ext-row .badge{flex:none;width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#111;font-size:12px}
+.ext-row h3{font-size:13px;color:#eee}
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;color:#ddd}
+.set-row button{border:1px solid #4a4a4a;border-radius:14px;padding:4px 12px;color:#ddd;font-size:12px;flex:none}
+.set-row button[aria-pressed="true"]{border-color:var(--teal);color:var(--teal)}
+.editor-wrap{flex:1;display:flex;min-height:0;position:relative}
+.gutter{flex:none;width:52px;background:var(--editor);color:#5a5a5a;font-size:12px;line-height:1.65;text-align:right;padding:44px 12px 80px 0;overflow:hidden;user-select:none;border-right:1px solid #262626}
+.gutter div{height:1.65em}
+.minimap{flex:none;width:74px;background:#1a1a1a;border-left:1px solid #262626;position:relative;overflow:hidden;cursor:pointer;padding:10px 8px}
+.minimap .bar{height:3px;border-radius:2px;background:#3d3d3d;margin-bottom:4px}
+.minimap .bar.pink{background:rgba(255,77,141,.55)}
+.minimap .bar.cyan{background:rgba(79,195,247,.45)}
+.minimap .view{position:absolute;left:0;right:0;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);pointer-events:none}
+body.no-gutter .gutter{display:none}
+body.no-minimap .minimap{display:none}
+.pane{background-image:linear-gradient(to right,rgba(255,255,255,.028) 1px,transparent 1px);background-size:56px 100%}
+body.big-font{font-size:16.5px}
+.codeblock{border:1px solid var(--line);border-radius:12px;background:#1b1b1b;padding:22px 24px;font-size:13.5px;line-height:1.9;overflow-x:auto;margin:26px 0;white-space:pre}
+.codeblock .tag{color:#569cd6}.codeblock .attr{color:#9cdcfe}.codeblock .str{color:var(--orange)}
+.codeblock .key{color:#9cdcfe}.codeblock .pun{color:#d4d4d4}.codeblock .com{color:#6a9955}
+.card.featured{grid-column:1/-1;border-color:rgba(255,77,141,.45);background:linear-gradient(135deg,#262026,#232323)}
+.palette-back{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:70px 16px 16px}
+.palette-back.open{display:flex}
+.palette{width:min(620px,100%);background:#252526;border:1px solid #4a4a4a;border-radius:10px;box-shadow:0 24px 70px rgba(0,0,0,.65);overflow:hidden;animation:rise .25s ease both}
+.palette input{width:100%;background:#2a2a2a;border:none;border-bottom:1px solid #3a3a3a;color:#fff;font-family:var(--mono);font-size:15px;padding:14px 16px}
+.palette input:focus{outline:none}
+.palette-list{max-height:52dvh;overflow-y:auto;padding:6px}
+.palette-item{display:flex;justify-content:space-between;gap:16px;width:100%;text-align:left;padding:9px 12px;border-radius:6px;color:#ddd;font-size:13.5px}
+.palette-item small{color:var(--muted)}
+.palette-item.sel{background:#094771;color:#fff}
+.palette-item.sel small{color:#cfe8f7}
+.terminal{flex:none;height:0;overflow:hidden;background:#181818;border-top:1px solid #333;transition:height .3s ease;display:flex;flex-direction:column}
+.terminal.open{height:230px}
+.term-head{display:flex;gap:18px;align-items:center;padding:7px 16px;font-size:11.5px;letter-spacing:.08em;color:var(--muted);border-bottom:1px solid #2a2a2a}
+.term-head b{color:#eee;border-bottom:1px solid var(--pink);padding-bottom:3px;font-weight:500}
+.term-head button{margin-left:auto;color:var(--muted);font-size:15px}
+.term-body{flex:1;overflow-y:auto;padding:10px 16px;font-size:13px;color:#cfcfcf;white-space:pre-wrap;word-break:break-word}
+.term-body .cmd{color:#fff}.term-body .path{color:var(--teal)}
+.term-form{display:flex;gap:8px;align-items:center;padding:8px 16px 12px;font-size:13px}
+.term-form span{color:var(--teal);white-space:nowrap}
+.term-form input{flex:1;background:none;border:none;color:#fff;font-family:var(--mono);font-size:13px;min-width:0}
+.term-form input:focus{outline:none}
+.ask-panel{right:0;bottom:30px;top:0;width:min(390px,100vw);border-radius:0;border-right:none;border-top:none;border-bottom:none;transform:translateX(105%);transition:transform .35s ease;display:flex}
+.ask-panel.open{transform:none}
+.ask-body{flex:1;max-height:none}
+.ask-body .msg{margin-bottom:14px}
+.ask-body .msg.me{text-align:right}
+.ask-body .msg span{display:inline-block;padding:9px 13px;border-radius:14px;background:#2d2d2d;text-align:left}
+.ask-body .msg.me span{background:#094771;color:#fff}
+.ask-form{display:flex;gap:8px;padding:12px 14px;border-top:1px solid #3a3a3a}
+.ask-form input{flex:1;background:#2a2a2a;border:1px solid #454545;border-radius:18px;color:#fff;font-family:var(--mono);font-size:13px;padding:9px 14px;min-width:0}
+.ask-form input:focus{outline:none;border-color:#a371f7}
+.ask-form button{background:#a371f7;color:#111;font-weight:700;border-radius:18px;padding:9px 16px;font-size:13px}
+.ask-note{padding:0 16px 10px;color:var(--faint);font-size:11.5px}
+.statusbar button{color:#fff;font-size:12.5px;padding:2px 6px;border-radius:4px;white-space:nowrap}
+.statusbar button:hover{background:rgba(255,255,255,.18)}
+.mobile-tools{display:none}
+@media (max-width:820px){
+  .gutter,.minimap{display:none}
+  .palette-back{padding-top:26px}
+  .terminal.open{height:210px}
+  .ask-panel{width:100vw;bottom:30px}
+  .mobile-tools{display:flex;gap:8px;padding:8px 20px;border-bottom:1px solid #2a2a2a;overflow-x:auto;scrollbar-width:none}
+  .mobile-tools::-webkit-scrollbar{display:none}
+  .mobile-tools button{flex:none;border:1px solid #454545;border-radius:16px;padding:6px 13px;color:#ddd;font-size:12.5px;background:#262626}
+  .card.featured{grid-column:auto}
+  .codeblock{padding:16px;font-size:12.5px}
+}
+
 </style>
 </head>
 <body>
@@ -230,40 +336,93 @@ form.contact-form input:focus,form.contact-form textarea:focus{outline:none;bord
   <header class="titlebar">
     <div class="lights" aria-hidden="true"><span class="r"></span><span class="y"></span><span class="g"></span></div>
     <div class="win-title">stephen-kimanzi : portfolio</div>
-    <div class="search-pill" aria-hidden="true"><span>stephen-kimanzi</span><kbd>Ctrl</kbd><kbd>P</kbd></div>
+    <button class="search-pill" id="palette-open" type="button" aria-label="Quick open, Control P"><span>&#128269; stephen-kimanzi</span><kbd>Ctrl</kbd><kbd>P</kbd></button>
   </header>
-  <nav class="menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Run</span><span>Terminal</span><span>Help</span></nav>
+  <nav class="menubar" id="menubar" aria-label="Menu"></nav>
 
   <div class="body-row">
-    <div class="rail" aria-hidden="true">
-      <button class="active" tabindex="-1" title="Explorer">&#128193;</button>
-      <button tabindex="-1" title="Search">&#128269;</button>
-      <button tabindex="-1" title="Source Control">&#128268;</button>
-      <button tabindex="-1" title="Run and Debug">&#9654;</button>
-      <button tabindex="-1" title="Extensions">&#129513;</button>
+    <div class="rail" aria-label="Activity bar">
+      <button class="active" type="button" data-panel="explorer" title="Explorer (Ctrl+Shift+E)" aria-label="Explorer">&#128193;</button>
+      <button type="button" data-panel="search" title="Search (Ctrl+Shift+F)" aria-label="Search">&#128269;</button>
+      <button type="button" data-panel="source" title="Source Control" aria-label="Source Control">&#128268;</button>
+      <button type="button" data-panel="run" title="Run and Debug" aria-label="Run and Debug">&#9654;</button>
+      <button type="button" data-panel="extensions" title="Extensions" aria-label="Extensions">&#129513;</button>
+      <button type="button" id="rail-ask" title="Ask about Stephen" aria-label="Ask about Stephen" style="color:#c4a7f5">&#10024;</button>
       <div class="spacer"></div>
-      <img src="https://avatars.githubusercontent.com/u/236579749?v=4" alt="">
-      <button tabindex="-1" title="Settings">&#9881;</button>
+      <img src="https://avatars.githubusercontent.com/u/236579749?v=4" alt="Stephen Kimanzi">
+      <button type="button" data-panel="settings" title="Settings" aria-label="Settings">&#9881;</button>
     </div>
 
-    <aside class="explorer" aria-label="Portfolio files">
-      <h2>EXPLORER</h2>
-      <div class="folder">&#9662; PORTFOLIO</div>
-      <div class="src">&#9662; src</div>
-      <div id="file-list"></div>
-      <button class="ask-btn" id="ask-open" type="button">&#10024; Ask about Stephen</button>
-      <div class="side-foot">
-        <div class="avail">&#9679; Open to work</div>
-        <div>Thika, Kenya (EAT, UTC+3)</div>
-        <div>Can start immediately</div>
+    <aside class="explorer" aria-label="Side bar">
+      <div class="side-panel active" id="panel-explorer">
+        <h2>EXPLORER</h2>
+        <div class="folder">&#9662; PORTFOLIO</div>
+        <div class="src" id="src-toggle" role="button" tabindex="0" aria-expanded="true">&#9662; src</div>
+        <div id="file-list"></div>
+        <a class="resume-entry" href="resume.html" target="_blank" rel="noopener"><span class="badge" style="background:#e34c26;color:#fff;width:20px;height:20px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-weight:700">PDF</span>resume.pdf</a>
+        <button class="ask-btn" id="ask-open" type="button">&#10024; Ask about Stephen</button>
+        <div class="branch-line">&#8916; main &nbsp;&#8635; synced with GitHub</div>
+        <div class="side-foot">
+          <div class="avail">&#9679; Open to work</div>
+          <div>Thika, Kenya (EAT, UTC+3)</div>
+          <div>Can start immediately</div>
+        </div>
+      </div>
+      <div class="side-panel" id="panel-search">
+        <h2>SEARCH</h2>
+        <div class="panel-pad">
+          <input class="panel-input" id="search-input" type="search" placeholder="Search this portfolio" aria-label="Search this portfolio">
+          <div id="search-results"><p>Type to search projects, skills and experience. Try MindLink, M-Pesa or cabling.</p></div>
+        </div>
+      </div>
+      <div class="side-panel" id="panel-source">
+        <h2>SOURCE CONTROL</h2>
+        <div class="panel-pad">
+          <p>Public repositories, straight from GitHub.</p>
+          <div class="repo-row"><a href="https://github.com/ibeStephen/mindlink" target="_blank" rel="noopener">ibeStephen/mindlink</a><p>MindLink mobile client. React Native, Expo, TypeScript.</p></div>
+          <div class="repo-row"><a href="https://github.com/ibeStephen/stephen-portfolio" target="_blank" rel="noopener">ibeStephen/stephen-portfolio</a><p>This site. Plain HTML, CSS and JavaScript.</p></div>
+          <div class="repo-row"><a href="https://github.com/ibeStephen" target="_blank" rel="noopener">github.com/ibeStephen</a><p>Everything else I have pushed.</p></div>
+          <p>Branch: main. Working tree clean, most days.</p>
+        </div>
+      </div>
+      <div class="side-panel" id="panel-run">
+        <h2>RUN AND DEBUG</h2>
+        <div class="panel-pad">
+          <p>Launch configurations for this portfolio.</p>
+          <div class="repo-row"><a href="#" data-run="projects">Run: view projects</a><p>Opens projects.js in the editor.</p></div>
+          <div class="repo-row"><a href="#" data-run="contact">Run: contact Stephen</a><p>Opens contact.css. No breakpoints hit.</p></div>
+          <div class="repo-row"><a href="#" id="run-terminal">Run: open terminal</a><p>Try help, whoami, projects, hire.</p></div>
+        </div>
+      </div>
+      <div class="side-panel" id="panel-extensions">
+        <h2>EXTENSIONS</h2>
+        <div class="panel-pad">
+          <p>Installed in my workflow, not just listed on a CV.</p>
+          <div class="ext-row"><span class="badge" style="background:#61dafb">RN</span><div><h3>React Native Tools</h3><p>Expo, TypeScript, device debugging.</p></div></div>
+          <div class="ext-row"><span class="badge" style="background:#68a063">JS</span><div><h3>Node and Express</h3><p>REST APIs, JWT auth, MongoDB Atlas.</p></div></div>
+          <div class="ext-row"><span class="badge" style="background:#f1e05a">DB</span><div><h3>Database Client</h3><p>PostgreSQL, MySQL, Supabase, Firebase.</p></div></div>
+          <div class="ext-row"><span class="badge" style="background:#ff7ab0">IT</span><div><h3>Support Toolkit</h3><p>Cabling, Wi-Fi, printers, backups, patience.</p></div></div>
+          <div class="ext-row"><span class="badge" style="background:#dcdcaa">Git</span><div><h3>GitLens, everyday</h3><p>Small steady releases, clear history.</p></div></div>
+        </div>
+      </div>
+      <div class="side-panel" id="panel-settings">
+        <h2>SETTINGS</h2>
+        <div class="panel-pad">
+          <p>Make the editor yours. These actually work.</p>
+          <div class="set-row"><span>Minimap</span><button type="button" id="set-minimap" aria-pressed="true">On</button></div>
+          <div class="set-row"><span>Line numbers</span><button type="button" id="set-gutter" aria-pressed="true">On</button></div>
+          <div class="set-row"><span>Larger text</span><button type="button" id="set-font" aria-pressed="false">Off</button></div>
+          <div class="set-row"><span>Terminal</span><button type="button" id="set-terminal" aria-pressed="false">Open</button></div>
+        </div>
       </div>
     </aside>
 
     <main class="editor-col">
       <div class="tabbar" id="tabbar" role="tablist" aria-label="Open files"></div>
       <div class="breadcrumb" id="breadcrumb">stephen-kimanzi &gt; src &gt; <b>home.tsx</b></div>
+      <div class="mobile-tools"><button type="button" id="m-palette">&#128269; Quick open</button><button type="button" id="m-ask">&#10024; Ask</button><button type="button" id="m-terminal">Terminal</button><a class="btn" style="padding:6px 13px;border-radius:16px;font-size:12.5px" href="resume.html" target="_blank" rel="noopener">Resume</a></div>
 
-      <div class="editor" id="editor">
+      <div class="editor-wrap"><div class="gutter" id="gutter" aria-hidden="true"></div><div class="editor" id="editor">
 
         <section class="pane" id="pane-home" aria-label="Home">
           <p class="comment">// hello world, I am</p>
@@ -292,6 +451,9 @@ form.contact-form input:focus,form.contact-form textarea:focus{outline:none;bord
             <a href="https://github.com/ibeStephen" target="_blank" rel="noopener">GitHub: ibeStephen</a>
             <a href="mailto:stephenkimanzi3022@gmail.com">stephenkimanzi3022@gmail.com</a>
             <a href="tel:+254799155636">+254 799 155 636</a>
+            <a href="https://github.com/ibeStephen/mindlink" target="_blank" rel="noopener">MindLink code</a>
+            <a href="resume.html" target="_blank" rel="noopener">Resume</a>
+            <button type="button" id="copy-email" style="border:1px solid #454545;border-radius:20px;padding:7px 16px;color:#ddd;font-size:13px;background:#262626">Copy email</button>
           </div>
         </section>
 
@@ -305,6 +467,12 @@ form.contact-form input:focus,form.contact-form textarea:focus{outline:none;bord
             <p>My main project is MindLink, a mental wellness app I am building on my own. Its assistant, Mia, answers using what a person has actually logged: mood, sleep and journal entries. It is in development and not on the app stores yet.</p>
             <p>I finished a BSc in Computer Science at Gretsa University, where I was Secretary General of the Developer Club. I am still learning on the side through Cisco and HarvardX courses.</p>
           </div>
+          <div class="codeblock" aria-hidden="true"><span class="com">&lt;!-- about.html --&gt;</span>
+<span class="tag">&lt;developer</span> <span class="attr">name</span>=<span class="str">"Stephen Kimanzi"</span> <span class="attr">base</span>=<span class="str">"Thika, Kenya"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;builds&gt;</span>React Native apps and Node APIs<span class="tag">&lt;/builds&gt;</span>
+  <span class="tag">&lt;supports&gt;</span>machines, networks and the people on them<span class="tag">&lt;/supports&gt;</span>
+  <span class="tag">&lt;status&gt;</span>open to work, can start immediately<span class="tag">&lt;/status&gt;</span>
+<span class="tag">&lt;/developer&gt;</span></div>
           <dl class="facts">
             <div class="fact"><dt>Based in</dt><dd>Thika, Kenya. Available on site around Thika, Kiambu and Nairobi, and remote.</dd></div>
             <div class="fact"><dt>Now</dt><dd>Industrial intern at Cly Technologies. Freelance React Native for a US client.</dd></div>
@@ -320,7 +488,7 @@ form.contact-form input:focus,form.contact-form textarea:focus{outline:none;bord
           <h2 class="pane-title">Selected <span class="pink">work</span></h2>
           <p class="pane-sub">One flagship, a few client sites, and the projects that taught me the most.</p>
           <div class="cards">
-            <article class="card reveal">
+            <article class="card featured reveal">
               <div class="icon" aria-hidden="true">&#129504;</div>
               <h3>MindLink</h3>
               <p class="tag">Flagship. Full-stack, AI. In development.</p>
@@ -388,7 +556,12 @@ form.contact-form input:focus,form.contact-form textarea:focus{outline:none;bord
               <h3>itSupport</h3>
               <div class="pills"><span class="pill">Desktop setup</span><span class="pill">Troubleshooting</span><span class="pill">Printers and peripherals</span><span class="pill">Wi-Fi and LAN</span><span class="pill">Structured cabling</span><span class="pill">Backups</span><span class="pill">User support and training</span><span class="pill">Documentation</span></div>
             </div>
+            <div class="skill-group reveal">
+              <h3>toolsAndWorkflow</h3>
+              <div class="pills"><span class="pill">Git</span><span class="pill">GitHub</span><span class="pill">VS Code</span><span class="pill">Expo Go</span><span class="pill">EAS builds</span><span class="pill">Jest</span><span class="pill">Render</span></div>
+            </div>
             <div class="brace">}</div>
+            <div class="comment" style="margin-top:16px">// still learning: Cisco and HarvardX courses in progress</div>
           </div>
         </section>
 
@@ -483,40 +656,61 @@ form.contact-form input:focus,form.contact-form textarea:focus{outline:none;bord
         </section>
 
       </div>
+      <div class="minimap" id="minimap" aria-hidden="true"><div class="view" id="minimap-view"></div></div>
+      </div>
+      <div class="terminal" id="terminal" aria-label="Terminal">
+        <div class="term-head"><span>PROBLEMS 0</span><span>OUTPUT</span><b>TERMINAL</b><span class="hide-s">bash, thika</span><button type="button" id="term-close" aria-label="Close terminal">&#10005;</button></div>
+        <div class="term-body" id="term-body"></div>
+        <form class="term-form" id="term-form"><span>stephen@thika:~/portfolio$</span><input id="term-input" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="type help"></form>
+      </div>
     </main>
   </div>
 
   <footer class="statusbar">
-    <span>&#8916; main*</span>
+    <button type="button" id="status-branch" title="Source Control">&#8916; main*</button>
     <span class="hide-s">&#8635; 0&#8595; 0&#8593;</span>
-    <span class="hide-s" id="status-file">TypeScript React</span>
+    <button type="button" id="status-problems" title="Problems">&#8855; 0 &#9888; 0</button>
+    <button type="button" id="status-ask" title="Ask about Stephen" style="color:#e6d7ff">&#10024; Ask</button>
     <span class="grow"></span>
-    <span class="hide-s">UTF-8</span>
+    <span class="hide-s" id="status-pos">Ln 1, Col 1</span>
     <span class="hide-s">Spaces: 2</span>
-    <span id="clock">EAT<</span>
+    <span class="hide-s">UTF-8</span>
+    <span class="hide-s">LF</span>
+    <span class="hide-s" id="status-file">TypeScript React</span>
+    <button type="button" id="status-theme" title="Theme">&#10084; Stephen Dark</button>
+    <span id="clock">EAT</span>
   </footer>
 </div>
 
 <div class="ask-panel" id="ask-panel" role="dialog" aria-label="Ask about Stephen">
   <div class="ask-head"><span>&#10024; Ask about Stephen</span><button type="button" id="ask-close" aria-label="Close">&#10005;</button></div>
   <div class="ask-body" id="ask-body">
-    <p>Pick a question. Answers come straight from this portfolio, no chatbot pretending to be me.</p>
+    <div class="msg"><span>Hi. Ask me about Stephen, or pick a question below. Answers come from this portfolio only. I am a small rule based helper, not Stephen and not a general chatbot.</span></div>
   </div>
   <div class="ask-chips" id="ask-chips"></div>
+  <form class="ask-form" id="ask-form"><input id="ask-input" autocomplete="off" placeholder="Ask about skills, MindLink, availability" aria-label="Ask a question"><button type="submit">Ask</button></form>
+  <p class="ask-note">Try: Is he available? What has he built? How do I hire him?</p>
+</div>
+<div class="palette-back" id="palette-back">
+  <div class="palette" role="dialog" aria-label="Quick open">
+    <input id="palette-input" autocomplete="off" spellcheck="false" placeholder="Type a file or command, for example projects, resume, terminal" aria-label="Quick open search">
+    <div class="palette-list" id="palette-list"></div>
+  </div>
 </div>
 
 <script>
 (function () {
   'use strict';
   var FILES = [
-    { id: 'home', name: 'home.tsx', color: '#4fc3f7', lang: 'TypeScript React' },
-    { id: 'about', name: 'about.html', color: '#e34c26', lang: 'HTML' },
-    { id: 'projects', name: 'projects.js', color: '#f1e05a', lang: 'JavaScript' },
-    { id: 'skills', name: 'skills.json', color: '#dcdcaa', lang: 'JSON' },
-    { id: 'experience', name: 'experience.ts', color: '#3178c6', lang: 'TypeScript' },
-    { id: 'contact', name: 'contact.css', color: '#a074c4', lang: 'CSS' },
-    { id: 'readme', name: 'README.md', color: '#9a9a9a', lang: 'Markdown' }
+    { id: 'home', name: 'home.tsx', color: '#4fc3f7', badge: 'TSX', lang: 'TypeScript React', hint: 'Hero, roles, stats' },
+    { id: 'about', name: 'about.html', color: '#e34c26', badge: '</>', lang: 'HTML', hint: 'Who Stephen is' },
+    { id: 'projects', name: 'projects.js', color: '#f1e05a', badge: 'JS', lang: 'JavaScript', hint: 'MindLink and client work' },
+    { id: 'skills', name: 'skills.json', color: '#dcdcaa', badge: '{}', lang: 'JSON', hint: 'Mobile, backend, data, IT support' },
+    { id: 'experience', name: 'experience.ts', color: '#3178c6', badge: 'TS', lang: 'TypeScript', hint: 'Cly, freelance, support, degree' },
+    { id: 'contact', name: 'contact.css', color: '#a074c4', badge: '#', lang: 'CSS', hint: 'Email, phone, GitHub' },
+    { id: 'readme', name: 'README.md', color: '#9a9a9a', badge: 'M', lang: 'Markdown', hint: 'Short version and links' }
   ];
+  var closed = {};
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var editor = document.getElementById('editor');
   var tabbar = document.getElementById('tabbar');
@@ -531,21 +725,32 @@ form.contact-form input:focus,form.contact-form textarea:focus{outline:none;bord
     tab.className = 'tab';
     tab.dataset.file = f.id;
     tab.setAttribute('role', 'tab');
-    tab.innerHTML = '<span class="dot" style="background:' + f.color + '"></span>' + f.name;
-    tab.addEventListener('click', function () { openFile(f.id); });
+    tab.innerHTML = '<span class="badge" style="background:' + f.color + '">' + f.badge + '</span>' + f.name + '<span class="close" title="Close tab" aria-hidden="true">&#10005;</span>';
+    tab.addEventListener('click', function (ev) {
+      if (ev.target.classList.contains('close')) { closeTab(f.id); return; }
+      openFile(f.id);
+    });
     tabbar.appendChild(tab);
 
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'file-btn';
     btn.dataset.file = f.id;
-    btn.innerHTML = '<span class="dot" style="background:' + f.color + '"></span>' + f.name;
+    btn.innerHTML = '<span class="badge" style="background:' + f.color + '">' + f.badge + '</span>' + f.name;
     btn.addEventListener('click', function () { openFile(f.id); });
     fileList.appendChild(btn);
   });
 
+  function closeTab(id) {
+    if (id === 'home') return;
+    closed[id] = true;
+    tabbar.querySelectorAll('.tab').forEach(function (t) { if (t.dataset.file === id) t.style.display = 'none'; });
+    if (current === id) openFile('home');
+  }
   function openFile(id) {
     current = id;
+    delete closed[id];
+    tabbar.querySelectorAll('.tab').forEach(function (t) { if (t.dataset.file === id) t.style.display = ''; });
     var file = FILES.filter(function (f) { return f.id === id; })[0];
     FILES.forEach(function (f) {
       var pane = document.getElementById('pane-' + f.id);
@@ -560,10 +765,11 @@ form.contact-form input:focus,form.contact-form textarea:focus{outline:none;bord
     fileList.querySelectorAll('.file-btn').forEach(function (b) {
       b.classList.toggle('active', b.dataset.file === id);
     });
-    breadcrumb.innerHTML = 'stephen-kimanzi &gt; src &gt; <b>' + file.name + '</b>';
+    breadcrumb.innerHTML = '&#128193; stephen-kimanzi &nbsp;&gt;&nbsp; &#128193; src &nbsp;&gt;&nbsp; <span class="badge" style="background:' + file.color + ';width:17px;height:17px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:700;color:#111;vertical-align:-3px">' + file.badge + '</span> <b>' + file.name + '</b>';
     statusFile.textContent = file.lang;
     editor.scrollTop = 0;
     observeReveals();
+    buildGutter(); buildMinimap(); updatePos();
     if (window.history && history.replaceState) history.replaceState(null, '', '#' + id);
   }
 
@@ -636,28 +842,65 @@ form.contact-form input:focus,form.contact-form textarea:focus{outline:none;bord
     window.location.href = 'mailto:stephenkimanzi3022@gmail.com?subject=' + subject + '&body=' + body;
   });
 
-  /* Ask about Stephen: preset answers from portfolio facts */
+  /* Ask about Stephen: preset and free text answers from portfolio facts */
   var QA = [
     { q: 'What does Stephen do?', a: 'He builds mobile apps with React Native and TypeScript, with Node.js backends. He also does IT support, four years of it. Right now he is an industrial intern at Cly Technologies and freelances for a US client.' },
     { q: 'Is he available?', a: 'Yes. He is open to remote software roles, or IT support roles around Thika and Nairobi. He can start immediately and is comfortable with rotating shifts.' },
-    { q: 'What is MindLink?', a: 'His flagship project: a mental wellness app where Mia, an AI companion, answers using your logged mood, sleep and journal data. It is in development and not on the app stores yet.' },
-    { q: 'How do I reach him?', a: 'Email stephenkimanzi3022@gmail.com or call +254 799 155 636. His code is at github.com/ibeStephen.' }
+    { q: 'What is MindLink?', a: 'His flagship project: a mental wellness app where Mia, an AI companion, answers using your logged mood, sleep and journal data. It is in development and not on the app stores yet. Code: github.com/ibeStephen/mindlink' },
+    { q: 'How do I reach him?', a: 'Email stephenkimanzi3022@gmail.com or call +254 799 155 636. His code is at github.com/ibeStephen.' },
+    { q: 'What has he built?', a: 'MindLink, Thika Prestige Motors inventory site with admin panel, The Vault nightclub site, Malkan Nutritive Herbs storefront with M-Pesa ordering, Smart Attendance RFID system, and Routine Builder. Open projects.js for details.' }
   ];
   var panel = document.getElementById('ask-panel');
   var askBody = document.getElementById('ask-body');
   var askChips = document.getElementById('ask-chips');
+  function askSay(text, me) {
+    var div = document.createElement('div');
+    div.className = 'msg' + (me ? ' me' : '');
+    var span = document.createElement('span');
+    span.textContent = text;
+    div.appendChild(span);
+    askBody.appendChild(div);
+    askBody.scrollTop = askBody.scrollHeight;
+  }
+  function answerFor(text) {
+    var t = text.toLowerCase();
+    if (/mindlink|mia|wellness/.test(t)) return QA[2].a;
+    if (/availab|start|hire|job|role|shift|remote|relocat/.test(t)) return QA[1].a + ' Email stephenkimanzi3022@gmail.com to talk.';
+    if (/contact|email|phone|reach|call|whatsapp/.test(t)) return QA[3].a;
+    if (/project|built|build|work|portfolio|app/.test(t)) return QA[4].a;
+    if (/skill|stack|tech|react|node|support|cabling|network|printer/.test(t)) return 'Mobile: React Native, Expo, TypeScript. Backend: Node, Express, PHP, REST APIs. Data: MongoDB, PostgreSQL, MySQL, Supabase, Firebase. IT support: desktop setup, troubleshooting, printers, Wi-Fi and LAN, structured cabling, backups, user training. Full list in skills.json.';
+    if (/education|degree|university|study|gretsa|school/.test(t)) return 'BSc Computer Science, Gretsa University in Thika. He was Secretary General of the Developer Club there, and Cisco and HarvardX courses are in progress.';
+    if (/experience|cly|intern|freelance|client/.test(t)) return 'Industrial intern at Cly Technologies, freelance React Native developer for a US client, and four years of practical IT support. Timeline is in experience.ts.';
+    if (/where|location|based|thika|nairobi|kenya/.test(t)) return 'Based in Thika, Kenya (EAT, UTC+3). Available on site around Thika, Kiambu and Nairobi, and remote for software roles.';
+    if (/resume|cv/.test(t)) return 'There is a printable resume linked in the explorer as resume.pdf, and on the home page. It opens resume.html, which you can print to PDF.';
+    if (/salary|pay|rate|cost/.test(t)) return 'That is a conversation for Stephen directly. Email stephenkimanzi3022@gmail.com with the role details.';
+    if (/hello|hi|hey/.test(t)) return 'Hello. Ask me about his skills, projects, availability or how to reach him.';
+    return 'I only know what is on this portfolio. Try asking about skills, MindLink, projects, experience, availability or contact details. For anything else, email stephenkimanzi3022@gmail.com.';
+  }
   QA.forEach(function (item) {
     var chip = document.createElement('button');
     chip.type = 'button';
     chip.textContent = item.q;
-    chip.addEventListener('click', function () {
-      askBody.innerHTML = '<p class="q">' + item.q + '</p><p>' + item.a + '</p>';
-    });
+    chip.addEventListener('click', function () { askSay(item.q, true); setTimeout(function () { askSay(item.a); }, 250); });
     askChips.appendChild(chip);
   });
+  function toggleAsk(force) {
+    var open = typeof force === 'boolean' ? force : !panel.classList.contains('open');
+    panel.classList.toggle('open', open);
+    if (open) document.getElementById('ask-input').focus();
+  }
   var askOpen = document.getElementById('ask-open');
-  if (askOpen) askOpen.addEventListener('click', function () { panel.classList.toggle('open'); });
-  document.getElementById('ask-close').addEventListener('click', function () { panel.classList.remove('open'); });
+  if (askOpen) askOpen.addEventListener('click', function () { toggleAsk(); });
+  document.getElementById('ask-close').addEventListener('click', function () { toggleAsk(false); });
+  document.getElementById('ask-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var input = document.getElementById('ask-input');
+    var text = input.value.trim();
+    if (!text) return;
+    askSay(text, true);
+    input.value = '';
+    setTimeout(function () { askSay(answerFor(text)); }, 300);
+  });
 
   /* Keyboard: Ctrl/Cmd + number keys switch files, like editor tabs */
   document.addEventListener('keydown', function (ev) {
@@ -665,8 +908,290 @@ form.contact-form input:focus,form.contact-form textarea:focus{outline:none;bord
       ev.preventDefault();
       openFile(FILES[Number(ev.key) - 1].id);
     }
-    if (ev.key === 'Escape') panel.classList.remove('open');
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'p') { ev.preventDefault(); openPalette(); }
+    if (ev.ctrlKey && ev.key === '`') { ev.preventDefault(); toggleTerminal(); }
+    if ((ev.ctrlKey || ev.metaKey) && ev.shiftKey && ev.key.toLowerCase() === 'f') { ev.preventDefault(); showPanel('search'); }
+    if ((ev.ctrlKey || ev.metaKey) && ev.shiftKey && ev.key.toLowerCase() === 'e') { ev.preventDefault(); showPanel('explorer'); }
+    if (ev.key === 'Escape') { panel.classList.remove('open'); closePalette(); }
   });
+
+
+  /* Gutter, minimap, position */
+  var gutter = document.getElementById('gutter');
+  var minimap = document.getElementById('minimap');
+  var minimapView = document.getElementById('minimap-view');
+  function buildGutter() {
+    var h = editor.scrollHeight;
+    var lines = Math.max(30, Math.ceil(h / 24));
+    var html = '';
+    for (var i = 1; i <= lines; i++) html += '<div>' + i + '</div>';
+    gutter.innerHTML = html;
+    gutter.scrollTop = editor.scrollTop;
+  }
+  function buildMinimap() {
+    minimap.querySelectorAll('.bar').forEach(function (b) { b.remove(); });
+    var seed = current.length * 7;
+    for (var i = 0; i < 64; i++) {
+      var bar = document.createElement('div');
+      bar.className = 'bar' + (i % 13 === 0 ? ' pink' : i % 7 === 0 ? ' cyan' : '');
+      bar.style.width = (28 + ((seed + i * 37) % 62)) + '%';
+      minimap.appendChild(bar);
+    }
+    updateMinimap();
+  }
+  function updateMinimap() {
+    var total = Math.max(1, editor.scrollHeight - editor.clientHeight);
+    var frac = editor.scrollTop / total;
+    var viewH = Math.max(28, minimap.clientHeight * editor.clientHeight / Math.max(1, editor.scrollHeight));
+    minimapView.style.height = viewH + 'px';
+    minimapView.style.top = (frac * (minimap.clientHeight - viewH)) + 'px';
+  }
+  function updatePos() {
+    var el = document.getElementById('status-pos');
+    if (el) el.textContent = 'Ln ' + (1 + Math.floor(editor.scrollTop / 24)) + ', Col 1';
+  }
+  editor.addEventListener('scroll', function () {
+    gutter.scrollTop = editor.scrollTop;
+    updateMinimap(); updatePos();
+  });
+  minimap.addEventListener('click', function (ev) {
+    var rect = minimap.getBoundingClientRect();
+    var frac = (ev.clientY - rect.top) / rect.height;
+    editor.scrollTo({ top: frac * (editor.scrollHeight - editor.clientHeight), behavior: reduced ? 'auto' : 'smooth' });
+  });
+
+  /* Side panels */
+  function showPanel(name) {
+    document.querySelectorAll('.side-panel').forEach(function (pn) {
+      pn.classList.toggle('active', pn.id === 'panel-' + name);
+    });
+    document.querySelectorAll('.rail button[data-panel]').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.panel === name);
+    });
+    if (name === 'search') document.getElementById('search-input').focus();
+  }
+  document.querySelectorAll('.rail button[data-panel]').forEach(function (b) {
+    b.addEventListener('click', function () { showPanel(b.dataset.panel); });
+  });
+  document.getElementById('rail-ask').addEventListener('click', function () { toggleAsk(); });
+  document.querySelectorAll('[data-run]').forEach(function (a) {
+    a.addEventListener('click', function (ev) { ev.preventDefault(); openFile(a.dataset.run); });
+  });
+
+  /* Explorer src collapse */
+  var srcToggle = document.getElementById('src-toggle');
+  function toggleSrc() {
+    var open = srcToggle.getAttribute('aria-expanded') !== 'false';
+    srcToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+    srcToggle.innerHTML = (open ? '&#9656;' : '&#9662;') + ' src';
+    fileList.style.display = open ? 'none' : '';
+  }
+  srcToggle.addEventListener('click', toggleSrc);
+  srcToggle.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggleSrc(); } });
+
+  /* Search panel */
+  var SEARCH_INDEX = [
+    ['MindLink', 'projects', 'AI wellness app, Mia, GPT-4o, ten screens'],
+    ['Thika Prestige Motors', 'projects', 'Vehicle inventory site and admin panel'],
+    ['The Vault', 'projects', 'Nightclub site built at Cly Technologies'],
+    ['Malkan Nutritive Herbs', 'projects', 'Storefront with M-Pesa Daraja ordering'],
+    ['Smart Attendance', 'projects', 'RFID attendance system'],
+    ['Routine Builder', 'projects', 'React Native habit tracker'],
+    ['React Native and Expo', 'skills', 'Mobile development, TypeScript'],
+    ['Node and Express APIs', 'skills', 'Backends, JWT, MongoDB Atlas'],
+    ['Structured cabling', 'skills', 'IT support, LAN, Wi-Fi, printers'],
+    ['Cly Technologies internship', 'experience', 'Client websites, PHP and MySQL'],
+    ['Freelance for a US client', 'experience', 'Remote React Native work'],
+    ['Gretsa University', 'experience', 'BSc Computer Science, Developer Club'],
+    ['Availability', 'contact', 'Can start immediately, shifts welcome'],
+    ['Email and phone', 'contact', 'stephenkimanzi3022@gmail.com']
+  ];
+  var searchInput = document.getElementById('search-input');
+  var searchResults = document.getElementById('search-results');
+  searchInput.addEventListener('input', function () {
+    var q = searchInput.value.trim().toLowerCase();
+    searchResults.innerHTML = '';
+    if (!q) { searchResults.innerHTML = '<p>Type to search projects, skills and experience.</p>'; return; }
+    var hits = SEARCH_INDEX.filter(function (r) { return (r[0] + ' ' + r[2]).toLowerCase().indexOf(q) > -1; });
+    if (!hits.length) { searchResults.innerHTML = '<p>No results for that. Try MindLink or support.</p>'; return; }
+    hits.forEach(function (r) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'result-btn';
+      b.innerHTML = r[0] + '<small>' + r[2] + '</small>';
+      b.addEventListener('click', function () { openFile(r[1]); });
+      searchResults.appendChild(b);
+    });
+  });
+
+  /* Terminal */
+  var terminal = document.getElementById('terminal');
+  var termBody = document.getElementById('term-body');
+  var termInput = document.getElementById('term-input');
+  function termPrint(text) {
+    termBody.textContent += text + '\n';
+    termBody.scrollTop = termBody.scrollHeight;
+  }
+  function toggleTerminal(force) {
+    var open = typeof force === 'boolean' ? force : !terminal.classList.contains('open');
+    terminal.classList.toggle('open', open);
+    if (open && !termBody.textContent) {
+      termPrint('Stephen Kimanzi portfolio terminal. Type help to see commands.');
+    }
+    if (open) termInput.focus();
+  }
+  document.getElementById('term-close').addEventListener('click', function () { toggleTerminal(false); });
+  document.getElementById('run-terminal').addEventListener('click', function (ev) { ev.preventDefault(); toggleTerminal(true); });
+  document.getElementById('term-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var raw = termInput.value.trim();
+    termInput.value = '';
+    if (!raw) return;
+    termPrint('stephen@thika:~/portfolio$ ' + raw);
+    var cmd = raw.toLowerCase();
+    if (cmd === 'help') termPrint('Commands: whoami, projects, skills, contact, hire, resume, open <file>, clear, exit');
+    else if (cmd === 'whoami') termPrint('Stephen Kimanzi. React Native developer and IT support practitioner, Thika, Kenya.');
+    else if (cmd === 'projects') { termPrint('Opening projects.js'); openFile('projects'); }
+    else if (cmd === 'skills') { termPrint('Opening skills.json'); openFile('skills'); }
+    else if (cmd === 'contact' || cmd === 'hire') { termPrint('Email stephenkimanzi3022@gmail.com, phone +254 799 155 636. Can start immediately.'); openFile('contact'); }
+    else if (cmd === 'resume') { termPrint('Opening resume in a new tab.'); window.open('resume.html', '_blank'); }
+    else if (cmd.indexOf('open ') === 0) {
+      var target = cmd.slice(5).replace(/\.(tsx|html|js|json|ts|css|md)$/, '');
+      if (FILES.some(function (f) { return f.id === target; })) { openFile(target); termPrint('Opened ' + target); }
+      else termPrint('No file called ' + target + '. Try open projects');
+    }
+    else if (cmd === 'clear') termBody.textContent = '';
+    else if (cmd === 'exit') toggleTerminal(false);
+    else if (cmd === 'sudo hire stephen') termPrint('Permission granted. Email stephenkimanzi3022@gmail.com to proceed.');
+    else termPrint('Command not found: ' + raw + '. Type help.');
+  });
+
+  /* Settings toggles */
+  function bindToggle(id, fn) {
+    var b = document.getElementById(id);
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? 'On' : 'Off';
+      fn(on);
+    });
+  }
+  bindToggle('set-minimap', function (on) { document.body.classList.toggle('no-minimap', !on); });
+  bindToggle('set-gutter', function (on) { document.body.classList.toggle('no-gutter', !on); });
+  bindToggle('set-font', function (on) { document.body.classList.toggle('big-font', on); buildGutter(); });
+  document.getElementById('set-terminal').addEventListener('click', function () { toggleTerminal(true); });
+
+  /* Command palette, Ctrl P */
+  var paletteBack = document.getElementById('palette-back');
+  var paletteInput = document.getElementById('palette-input');
+  var paletteList = document.getElementById('palette-list');
+  var paletteSel = 0, paletteItems = [];
+  var COMMANDS = FILES.map(function (f) { return { label: f.name, hint: f.hint, run: function () { openFile(f.id); } }; }).concat([
+    { label: 'Open resume', hint: 'Printable resume, new tab', run: function () { window.open('resume.html', '_blank'); } },
+    { label: 'Toggle terminal', hint: 'Ctrl backtick', run: function () { toggleTerminal(); } },
+    { label: 'Ask about Stephen', hint: 'Rule based helper panel', run: function () { toggleAsk(true); } },
+    { label: 'Search portfolio', hint: 'Ctrl Shift F', run: function () { showPanel('search'); } },
+    { label: 'Source control', hint: 'Public repositories', run: function () { showPanel('source'); } },
+    { label: 'Extensions', hint: 'Tools in the workflow', run: function () { showPanel('extensions'); } },
+    { label: 'Settings', hint: 'Minimap, line numbers, text size', run: function () { showPanel('settings'); } },
+    { label: 'Copy email address', hint: 'stephenkimanzi3022@gmail.com', run: function () { copyEmail(); } },
+    { label: 'View MindLink code', hint: 'github.com/ibeStephen/mindlink', run: function () { window.open('https://github.com/ibeStephen/mindlink', '_blank'); } }
+  ]);
+  function renderPalette() {
+    var q = paletteInput.value.trim().toLowerCase();
+    paletteItems = COMMANDS.filter(function (c) { return !q || (c.label + ' ' + c.hint).toLowerCase().indexOf(q) > -1; });
+    paletteSel = Math.min(paletteSel, Math.max(0, paletteItems.length - 1));
+    paletteList.innerHTML = '';
+    if (!paletteItems.length) { paletteList.innerHTML = '<div class="palette-item">No matching files or commands</div>'; return; }
+    paletteItems.forEach(function (c, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'palette-item' + (i === paletteSel ? ' sel' : '');
+      b.innerHTML = '<span>' + c.label + '</span><small>' + c.hint + '</small>';
+      b.addEventListener('click', function () { closePalette(); c.run(); });
+      b.addEventListener('mousemove', function () { paletteSel = i; renderPalette(); });
+      paletteList.appendChild(b);
+    });
+  }
+  function openPalette() {
+    paletteBack.classList.add('open');
+    paletteInput.value = ''; paletteSel = 0;
+    renderPalette();
+    paletteInput.focus();
+  }
+  function closePalette() { paletteBack.classList.remove('open'); }
+  paletteInput.addEventListener('input', function () { paletteSel = 0; renderPalette(); });
+  paletteInput.addEventListener('keydown', function (ev) {
+    if (ev.key === 'ArrowDown') { ev.preventDefault(); paletteSel = Math.min(paletteSel + 1, paletteItems.length - 1); renderPalette(); }
+    if (ev.key === 'ArrowUp') { ev.preventDefault(); paletteSel = Math.max(paletteSel - 1, 0); renderPalette(); }
+    if (ev.key === 'Enter' && paletteItems[paletteSel]) { var c = paletteItems[paletteSel]; closePalette(); c.run(); }
+  });
+  paletteBack.addEventListener('click', function (ev) { if (ev.target === paletteBack) closePalette(); });
+  document.getElementById('palette-open').addEventListener('click', openPalette);
+  var mPalette = document.getElementById('m-palette');
+  if (mPalette) mPalette.addEventListener('click', openPalette);
+  var mAsk = document.getElementById('m-ask');
+  if (mAsk) mAsk.addEventListener('click', function () { toggleAsk(true); });
+  var mTerm = document.getElementById('m-terminal');
+  if (mTerm) mTerm.addEventListener('click', function () { toggleTerminal(); });
+
+  function copyEmail() {
+    var done = function () {
+      var b = document.getElementById('copy-email');
+      if (b) { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy email'; }, 1600); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('stephenkimanzi3022@gmail.com').then(done, done);
+    else done();
+  }
+  var copyBtn = document.getElementById('copy-email');
+  if (copyBtn) copyBtn.addEventListener('click', copyEmail);
+
+  /* Menu bar */
+  var MENUS = {
+    File: [['Quick open', 'Ctrl+P', openPalette], ['Open resume', '', function () { window.open('resume.html', '_blank'); }], ['Copy email address', '', copyEmail]],
+    Edit: [['Search portfolio', 'Ctrl+Shift+F', function () { showPanel('search'); }], ['Ask about Stephen', '', function () { toggleAsk(true); }]],
+    View: [['Explorer', 'Ctrl+Shift+E', function () { showPanel('explorer'); }], ['Extensions', '', function () { showPanel('extensions'); }], ['Settings', '', function () { showPanel('settings'); }], ['Toggle minimap', '', function () { document.getElementById('set-minimap').click(); }]],
+    Go: FILES.map(function (f) { return [f.name, '', function () { openFile(f.id); }]; }),
+    Run: [['View projects', '', function () { openFile('projects'); }], ['Contact Stephen', '', function () { openFile('contact'); }]],
+    Terminal: [['New terminal', 'Ctrl+`', function () { toggleTerminal(true); }], ['Close terminal', '', function () { toggleTerminal(false); }]],
+    Help: [['README.md', '', function () { openFile('readme'); }], ['Ask about Stephen', '', function () { toggleAsk(true); }]]
+  };
+  var menubar = document.getElementById('menubar');
+  var openMenu = null;
+  Object.keys(MENUS).forEach(function (name) {
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.textContent = name;
+    var drop = document.createElement('div');
+    drop.className = 'menu-drop';
+    MENUS[name].forEach(function (item) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<span>' + item[0] + '</span>' + (item[1] ? '<kbd>' + item[1] + '</kbd>' : '');
+      b.addEventListener('click', function () { drop.classList.remove('open'); btn.classList.remove('open'); openMenu = null; item[2](); });
+      drop.appendChild(b);
+    });
+    btn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      var was = drop.classList.contains('open');
+      document.querySelectorAll('.menu-drop').forEach(function (d) { d.classList.remove('open'); });
+      document.querySelectorAll('#menubar > button').forEach(function (x) { x.classList.remove('open'); });
+      if (!was) {
+        drop.style.left = btn.offsetLeft + 'px';
+        drop.classList.add('open'); btn.classList.add('open'); openMenu = drop;
+      }
+    });
+    menubar.appendChild(btn);
+    menubar.appendChild(drop);
+  });
+  document.addEventListener('click', function () {
+    document.querySelectorAll('.menu-drop').forEach(function (d) { d.classList.remove('open'); });
+    document.querySelectorAll('#menubar > button').forEach(function (x) { x.classList.remove('open'); });
+  });
+
+  /* Status bar actions */
+  document.getElementById('status-branch').addEventListener('click', function () { showPanel('source'); });
+  document.getElementById('status-problems').addEventListener('click', function () { toggleTerminal(true); termPrint('Problems: 0 errors, 0 warnings. Stephen is available for hire.'); });
+  document.getElementById('status-ask').addEventListener('click', function () { toggleAsk(); });
+  document.getElementById('status-theme').addEventListener('click', function () { showPanel('settings'); });
 
   var start = (window.location.hash || '').replace('#', '');
   openFile(FILES.some(function (f) { return f.id === start; }) ? start : 'home');

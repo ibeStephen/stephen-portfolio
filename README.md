@@ -11,3 +11,9 @@ around Thika and Nairobi.
 
 - GitHub: https://github.com/ibeStephen
 - Email: stephenkimanzi3022@gmail.com
+
+The site is a working VS Code window: quick open with Ctrl P, file
+explorer, search, source control, extensions, settings, a terminal
+(try help), line numbers, a minimap and an Ask about Stephen panel
+that answers from the portfolio facts. A printable resume lives at
+resume.html.
