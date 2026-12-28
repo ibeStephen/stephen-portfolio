@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ibestephen.github.io/stephen-portfolio/sitemap.xml
