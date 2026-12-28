@@ -18,6 +18,7 @@
   var breadcrumb = document.getElementById('breadcrumb');
   var statusFile = document.getElementById('status-file');
   var current = 'home';
+  var drawerFileList = document.getElementById('drawer-file-list');
 
   FILES.forEach(function (f) {
     var tab = document.createElement('button');
@@ -39,6 +40,14 @@
     btn.innerHTML = '<span class="badge" style="background:' + f.color + '">' + f.badge + '</span>' + f.name;
     btn.addEventListener('click', function () { openFile(f.id); });
     fileList.appendChild(btn);
+
+    var dBtn = document.createElement('button');
+    dBtn.type = 'button';
+    dBtn.className = 'drawer-file';
+    dBtn.dataset.file = f.id;
+    dBtn.innerHTML = '<span class="badge" style="background:' + f.color + '">' + f.badge + '</span>' + f.name + '<span class="active-dot" aria-hidden="true"></span>';
+    dBtn.addEventListener('click', function () { openFile(f.id); closeDrawer(); });
+    if (drawerFileList) drawerFileList.appendChild(dBtn);
   });
 
   function closeTab(id) {
@@ -65,6 +74,11 @@
     fileList.querySelectorAll('.file-btn').forEach(function (b) {
       b.classList.toggle('active', b.dataset.file === id);
     });
+    if (drawerFileList) drawerFileList.querySelectorAll('.drawer-file').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.file === id);
+    });
+    var mobileFile = document.getElementById('mobile-file');
+    if (mobileFile) mobileFile.textContent = file.name;
     breadcrumb.innerHTML = '&#128193; stephen-kimanzi &nbsp;&gt;&nbsp; &#128193; src &nbsp;&gt;&nbsp; <span class="badge" style="background:' + file.color + ';width:17px;height:17px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:700;color:#111;vertical-align:-3px">' + file.badge + '</span> <b>' + file.name + '</b>';
     statusFile.textContent = file.lang;
     editor.scrollTop = 0;
@@ -212,7 +226,8 @@
     if (ev.ctrlKey && ev.key === '`') { ev.preventDefault(); toggleTerminal(); }
     if ((ev.ctrlKey || ev.metaKey) && ev.shiftKey && ev.key.toLowerCase() === 'f') { ev.preventDefault(); showPanel('search'); }
     if ((ev.ctrlKey || ev.metaKey) && ev.shiftKey && ev.key.toLowerCase() === 'e') { ev.preventDefault(); showPanel('explorer'); }
-    if (ev.key === 'Escape') { panel.classList.remove('open'); closePalette(); }
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'b') { ev.preventDefault(); toggleSidebar(); }
+    if (ev.key === 'Escape') { panel.classList.remove('open'); closePalette(); closeDrawer(); }
   });
 
 
@@ -491,8 +506,133 @@
   document.getElementById('status-branch').addEventListener('click', function () { showPanel('source'); });
   document.getElementById('status-problems').addEventListener('click', function () { toggleTerminal(true); termPrint('Problems: 0 errors, 0 warnings. Stephen is available for hire.'); });
   document.getElementById('status-ask').addEventListener('click', function () { toggleAsk(); });
-  document.getElementById('status-theme').addEventListener('click', function () { showPanel('settings'); });
+  document.getElementById('status-theme').addEventListener('click', function () { if (window.innerWidth <= 820) openDrawer('settings'); else showPanel('settings'); });
+
+
+  /* Colour themes, shared by desktop settings and mobile drawer */
+  var THEMES = [
+    { id: 'stephen-dark', name: 'Stephen Dark', icon: '\uD83D\uDC9C', dot: '#2f7fd0', bg: '#1e1e1e' },
+    { id: 'rose-pine', name: 'Ros\u00e9 Pine', icon: '\uD83C\uDF38', dot: '#eb6f92', bg: '#191724' },
+    { id: 'tokyo-night', name: 'Tokyo Night', icon: '\uD83C\uDF03', dot: '#7aa2f7', bg: '#1a1b26' },
+    { id: 'catppuccin', name: 'Catppuccin', icon: '\uD83D\uDC31', dot: '#cba6f7', bg: '#1e1e2e' },
+    { id: 'nord', name: 'Nord', icon: '\uD83E\uDDCA', dot: '#88c0d0', bg: '#2e3440' },
+    { id: 'gruvbox', name: 'Gruvbox', icon: '\uD83D\uDD25', dot: '#fabd2f', bg: '#282828' }
+  ];
+  var SHORTCUTS = [
+    ['Ctrl+P', 'Command palette'],
+    ['Ctrl+B', 'Toggle sidebar'],
+    ['Ctrl+`', 'Toggle terminal'],
+    ['Esc', 'Close overlay'],
+    ['\u2191 / \u2193', 'Terminal history']
+  ];
+  function renderShortcuts(el) {
+    if (!el) return;
+    SHORTCUTS.forEach(function (row) {
+      var d = document.createElement('div');
+      d.className = 'shortcut-row';
+      var k = document.createElement('kbd'); k.textContent = row[0];
+      var t = document.createElement('span'); t.textContent = row[1];
+      d.appendChild(k); d.appendChild(t); el.appendChild(d);
+    });
+  }
+  renderShortcuts(document.getElementById('drawer-shortcuts'));
+  renderShortcuts(document.getElementById('settings-shortcuts'));
+  function applyTheme(id, save) {
+    var theme = THEMES.filter(function (t) { return t.id === id; })[0] || THEMES[0];
+    if (theme.id === 'stephen-dark') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', theme.id);
+    document.querySelectorAll('.theme-row').forEach(function (r) {
+      var on = r.dataset.theme === theme.id;
+      r.classList.toggle('selected', on);
+      r.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var st = document.getElementById('status-theme');
+    if (st) st.innerHTML = '&#10084; ' + theme.name;
+    var meta = document.getElementById('meta-theme');
+    if (meta) meta.setAttribute('content', theme.bg);
+    if (save !== false) { try { localStorage.setItem('stephen-portfolio-theme', theme.id); } catch (e) {} }
+  }
+  function renderThemes(el) {
+    if (!el) return;
+    THEMES.forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'theme-row'; b.dataset.theme = t.id;
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span class="tdot" style="background:' + t.dot + '"></span><span aria-hidden="true">' + t.icon + '</span><span>' + t.name + '</span><span class="tcheck" aria-hidden="true">&#10003;</span>';
+      b.addEventListener('click', function () { applyTheme(t.id); });
+      el.appendChild(b);
+    });
+  }
+  renderThemes(document.getElementById('drawer-themes'));
+  renderThemes(document.getElementById('settings-themes'));
+  var savedTheme = 'stephen-dark';
+  try { savedTheme = localStorage.getItem('stephen-portfolio-theme') || savedTheme; } catch (e) {}
+  applyTheme(savedTheme, false);
+
+  /* Mobile hamburger drawer */
+  var drawer = document.getElementById('drawer');
+  var drawerBackdrop = document.getElementById('drawer-backdrop');
+  var hamburger = document.getElementById('hamburger');
+  var drawerView = 'explorer';
+  function setDrawerView(view) {
+    drawerView = view;
+    document.getElementById('drawer-explorer').classList.toggle('active', view === 'explorer');
+    document.getElementById('drawer-settings').classList.toggle('active', view === 'settings');
+    document.getElementById('drawer-title').textContent = view === 'settings' ? 'SETTINGS' : 'EXPLORER';
+  }
+  function openDrawer(view) {
+    setDrawerView(view || 'explorer');
+    drawer.classList.add('open');
+    drawerBackdrop.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('drawer-open');
+    if (hamburger) hamburger.setAttribute('aria-expanded', 'true');
+    document.getElementById('drawer-close').focus();
+  }
+  function closeDrawer() {
+    if (!drawer.classList.contains('open')) return;
+    drawer.classList.remove('open');
+    drawerBackdrop.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('drawer-open');
+    if (hamburger) { hamburger.setAttribute('aria-expanded', 'false'); hamburger.focus(); }
+  }
+  function toggleSidebar() {
+    if (window.innerWidth <= 820) {
+      if (drawer.classList.contains('open')) closeDrawer(); else openDrawer('explorer');
+    } else {
+      var ex = document.querySelector('.explorer');
+      ex.style.display = ex.style.display === 'none' ? '' : 'none';
+    }
+  }
+  if (hamburger) hamburger.addEventListener('click', function () { openDrawer('explorer'); });
+  var mobileSettings = document.getElementById('mobile-settings');
+  if (mobileSettings) mobileSettings.addEventListener('click', function () { openDrawer('settings'); });
+  document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+  drawerBackdrop.addEventListener('click', closeDrawer);
+  document.getElementById('drawer-gear').addEventListener('click', function () {
+    setDrawerView(drawerView === 'settings' ? 'explorer' : 'settings');
+  });
+  ['drawer-copilot', 'drawer-settings-copilot'].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener('click', function () { closeDrawer(); toggleAsk(true); });
+  });
+  var settingsCopilot = document.getElementById('settings-copilot');
+  if (settingsCopilot) settingsCopilot.addEventListener('click', function () { toggleAsk(true); });
+  var touchX = null, touchY = null;
+  drawer.addEventListener('touchstart', function (ev) {
+    touchX = ev.touches[0].clientX; touchY = ev.touches[0].clientY;
+  }, { passive: true });
+  drawer.addEventListener('touchend', function (ev) {
+    if (touchX === null) return;
+    var dx = ev.changedTouches[0].clientX - touchX;
+    var dy = ev.changedTouches[0].clientY - touchY;
+    if (dx < -60 && Math.abs(dx) > Math.abs(dy) * 1.5) closeDrawer();
+    touchX = null; touchY = null;
+  }, { passive: true });
+  window.addEventListener('resize', function () { if (window.innerWidth > 820) closeDrawer(); });
 
   var start = (window.location.hash || '').replace('#', '');
   openFile(FILES.some(function (f) { return f.id === start; }) ? start : 'home');
 })();
+
