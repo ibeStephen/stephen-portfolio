@@ -634,6 +634,22 @@ html[data-theme] .sq.light{background:#d8cfc0}html[data-theme] .sq.dark{backgrou
 .promo button:hover{border-color:var(--pink)}
 @media(prefers-reduced-motion:reduce){.ts-tile,.ts-filters button{transition:none}.ts-tile:hover{transform:none}}
 
+
+/* Home: play banner + tech stack */
+.play-banner{margin:46px 0 8px;border:1px solid rgba(255,45,45,.5);background:linear-gradient(135deg,rgba(255,45,45,.16),var(--surface) 58%);border-radius:18px;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:0 14px 38px rgba(0,0,0,.35)}
+.play-text h3{font-family:var(--display);font-size:clamp(20px,3vw,27px);letter-spacing:.03em;margin-bottom:6px;color:var(--text)}
+.play-text h3 .knight{color:#ff3b30}
+.play-text p{color:var(--muted);font-size:13.5px;max-width:430px;line-height:1.55}
+.play-btn{display:inline-flex;align-items:center;gap:9px;border:none;cursor:pointer;background:linear-gradient(135deg,#ff3b30,#d40000 60%,#a80000);color:#fff;font-weight:800;font-size:16px;letter-spacing:.02em;padding:15px 32px;border-radius:999px;box-shadow:0 0 0 0 rgba(255,45,45,.55),0 10px 26px rgba(212,0,0,.45);animation:playPulse 2.2s ease-out infinite;transition:transform .16s ease,box-shadow .16s ease;white-space:nowrap}
+.play-btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 0 0 6px rgba(255,45,45,.18),0 16px 34px rgba(212,0,0,.55)}
+.play-btn:active{transform:translateY(0) scale(.99)}
+.play-btn .knight{font-size:20px;line-height:1}
+.play-btn-sm{font-size:14px;padding:11px 24px}
+.play-btn-sm .knight{font-size:17px}
+@keyframes playPulse{0%{box-shadow:0 0 0 0 rgba(255,45,45,.55),0 10px 26px rgba(212,0,0,.45)}70%{box-shadow:0 0 0 14px rgba(255,45,45,0),0 10px 26px rgba(212,0,0,.45)}100%{box-shadow:0 0 0 0 rgba(255,45,45,0),0 10px 26px rgba(212,0,0,.45)}}
+.home-stack{margin-top:40px}
+@media(max-width:820px){.play-banner{padding:22px 20px;flex-direction:column;align-items:stretch;text-align:center}.play-text p{margin:0 auto}.play-banner .play-btn{justify-content:center;width:100%}}
+@media(prefers-reduced-motion:reduce){.play-btn{animation:none;transition:none}.play-btn:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -755,7 +771,7 @@ html[data-theme] .sq.light{background:#d8cfc0}html[data-theme] .sq.dark{backgrou
             <button class="btn primary" type="button" data-goto="projects">View projects</button>
             <button class="btn" type="button" data-goto="about">About me</button>
             <button class="btn" type="button" data-goto="contact">Contact</button>
-            <button class="btn" type="button" data-goto="chess">&#9822; Play chess</button>
+            <button class="play-btn play-btn-sm" type="button" data-goto="chess"><span class="knight" aria-hidden="true">&#9822;</span> Play with me</button>
           </div>
           <div class="stats">
             <div class="stat"><div class="num">4<em>+</em></div><div class="lbl">Years IT support</div></div>
@@ -770,6 +786,25 @@ html[data-theme] .sq.light{background:#d8cfc0}html[data-theme] .sq.dark{backgrou
             <a href="https://github.com/ibeStephen/mindlink" target="_blank" rel="noopener">MindLink code</a>
             <a href="resume.html" target="_blank" rel="noopener">Resume</a>
             <button type="button" id="copy-email" style="border:1px solid #454545;border-radius:20px;padding:7px 16px;color:#ddd;font-size:13px;background:var(--surface2)">Copy email</button>
+          </div>
+          <div class="play-banner reveal">
+            <div class="play-text">
+              <h3><span class="knight" aria-hidden="true">&#9822;</span> Think you can beat me?</h3>
+              <p>I built a chess engine into this portfolio. You play White, pick your difficulty, and see if you can checkmate me before I checkmate you.</p>
+            </div>
+            <button class="play-btn" type="button" data-goto="chess"><span class="knight" aria-hidden="true">&#9822;</span> Play with me</button>
+          </div>
+          <div class="tech-stack home-stack reveal">
+            <h3>TECH STACK</h3>
+            <p class="ts-sub">The tools I build with every day. Filter by area, or open skills.json for the full list.</p>
+            <div class="ts-filters" role="group" aria-label="Filter tech stack">
+              <button type="button" class="active" data-tsfilter="all">All</button>
+              <button type="button" data-tsfilter="mobile">Mobile</button>
+              <button type="button" data-tsfilter="web">Web and backend</button>
+              <button type="button" data-tsfilter="data">Data</button>
+              <button type="button" data-tsfilter="tools">Tools</button>
+            </div>
+            <div class="ts-grid"><div class="ts-tile" data-cat="mobile web" style="--brand:#3178c6"><span class="ts-icon" aria-hidden="true">TS</span><span class="ts-name">TypeScript</span></div><div class="ts-tile" data-cat="mobile web" style="--brand:#f1e05a"><span class="ts-icon" aria-hidden="true">JS</span><span class="ts-name">JavaScript</span></div><div class="ts-tile" data-cat="mobile" style="--brand:#61dafb"><span class="ts-icon" aria-hidden="true">⚛</span><span class="ts-name">React Native</span></div><div class="ts-tile" data-cat="mobile" style="--brand:#e6e6e6"><span class="ts-icon" aria-hidden="true">△</span><span class="ts-name">Expo</span></div><div class="ts-tile" data-cat="mobile web" style="--brand:#61dafb"><span class="ts-icon" aria-hidden="true">⚛</span><span class="ts-name">React</span></div><div class="ts-tile" data-cat="web" style="--brand:#68a063"><span class="ts-icon" aria-hidden="true">⬢</span><span class="ts-name">Node.js</span></div><div class="ts-tile" data-cat="web" style="--brand:#e6e6e6"><span class="ts-icon" aria-hidden="true">ex</span><span class="ts-name">Express</span></div><div class="ts-tile" data-cat="web" style="--brand:#e34c26"><span class="ts-icon" aria-hidden="true">5</span><span class="ts-name">HTML</span></div><div class="ts-tile" data-cat="web" style="--brand:#4fc3f7"><span class="ts-icon" aria-hidden="true">3</span><span class="ts-name">CSS</span></div><div class="ts-tile" data-cat="web" style="--brand:#a074c4"><span class="ts-icon" aria-hidden="true">php</span><span class="ts-name">PHP</span></div><div class="ts-tile" data-cat="data" style="--brand:#4fc3f7"><span class="ts-icon" aria-hidden="true">◎</span><span class="ts-name">MySQL</span></div><div class="ts-tile" data-cat="data" style="--brand:#7aa7d9"><span class="ts-icon" aria-hidden="true">◉</span><span class="ts-name">PostgreSQL</span></div><div class="ts-tile" data-cat="data" style="--brand:#4ec9b0"><span class="ts-icon" aria-hidden="true">❦</span><span class="ts-name">MongoDB</span></div><div class="ts-tile" data-cat="data" style="--brand:#3ecf8e"><span class="ts-icon" aria-hidden="true">⚡</span><span class="ts-name">Supabase</span></div><div class="ts-tile" data-cat="data" style="--brand:#ffca28"><span class="ts-icon" aria-hidden="true">▲</span><span class="ts-name">Firebase</span></div><div class="ts-tile" data-cat="tools" style="--brand:#f05033"><span class="ts-icon" aria-hidden="true">◆</span><span class="ts-name">Git</span></div><div class="ts-tile" data-cat="tools" style="--brand:#e6e6e6"><span class="ts-icon" aria-hidden="true">●</span><span class="ts-name">GitHub</span></div><div class="ts-tile" data-cat="tools" style="--brand:#4fc3f7"><span class="ts-icon" aria-hidden="true">≪</span><span class="ts-name">VS Code</span></div><div class="ts-tile" data-cat="web tools" style="--brand:#dcdcaa"><span class="ts-icon" aria-hidden="true">{}</span><span class="ts-name">REST APIs</span></div><div class="ts-tile" data-cat="web tools" style="--brand:#ff4d8d"><span class="ts-icon" aria-hidden="true">⚿</span><span class="ts-name">JWT</span></div><div class="ts-tile" data-cat="tools" style="--brand:#c63d5e"><span class="ts-icon" aria-hidden="true">✓</span><span class="ts-name">Jest</span></div><div class="ts-tile" data-cat="tools" style="--brand:#4ec9b0"><span class="ts-icon" aria-hidden="true">AI</span><span class="ts-name">GPT-4o</span></div><div class="ts-tile" data-cat="web tools" style="--brand:#3ecf8e"><span class="ts-icon" aria-hidden="true">M</span><span class="ts-name">M-Pesa Daraja</span></div><div class="ts-tile" data-cat="tools" style="--brand:#ff7ab0"><span class="ts-icon" aria-hidden="true">◎</span><span class="ts-name">RFID / IoT</span></div></div>
           </div>
         </section>
 
@@ -2055,9 +2090,10 @@ html[data-theme] .sq.light{background:#d8cfc0}html[data-theme] .sq.dark{backgrou
   /* Tech stack filters */
   document.querySelectorAll('[data-tsfilter]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      document.querySelectorAll('[data-tsfilter]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      var wrap = btn.closest('.tech-stack') || document;
+      wrap.querySelectorAll('[data-tsfilter]').forEach(function (b) { b.classList.toggle('active', b === btn); });
       var f = btn.dataset.tsfilter;
-      document.querySelectorAll('.ts-tile').forEach(function (t) {
+      wrap.querySelectorAll('.ts-tile').forEach(function (t) {
         t.classList.toggle('hide', f !== 'all' && (' ' + t.dataset.cat + ' ').indexOf(' ' + f + ' ') === -1);
       });
     });

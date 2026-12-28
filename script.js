@@ -947,9 +947,10 @@
   /* Tech stack filters */
   document.querySelectorAll('[data-tsfilter]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      document.querySelectorAll('[data-tsfilter]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      var wrap = btn.closest('.tech-stack') || document;
+      wrap.querySelectorAll('[data-tsfilter]').forEach(function (b) { b.classList.toggle('active', b === btn); });
       var f = btn.dataset.tsfilter;
-      document.querySelectorAll('.ts-tile').forEach(function (t) {
+      wrap.querySelectorAll('.ts-tile').forEach(function (t) {
         t.classList.toggle('hide', f !== 'all' && (' ' + t.dataset.cat + ' ').indexOf(' ' + f + ' ') === -1);
       });
     });
