@@ -156,64 +156,373 @@
     window.location.href = 'mailto:stephenkimanzi3022@gmail.com?subject=' + subject + '&body=' + body;
   });
 
-  /* Ask about Stephen: preset and free text answers from portfolio facts */
-  var QA = [
-    { q: 'What does Stephen do?', a: 'He builds mobile apps with React Native and TypeScript, with Node.js backends. He also does IT support, four years of it. Right now he is an industrial intern at Cly Technologies and freelances for a US client.' },
-    { q: 'Is he available?', a: 'Yes. He is open to remote software roles, or IT support roles around Thika and Nairobi. He can start immediately and is comfortable with rotating shifts.' },
-    { q: 'What is MindLink?', a: 'His flagship project: a mental wellness app where Mia, an AI companion, answers using your logged mood, sleep and journal data. It is in development and not on the app stores yet. Code: github.com/ibeStephen/mindlink' },
-    { q: 'How do I reach him?', a: 'Email stephenkimanzi3022@gmail.com or call +254 799 155 636. His code is at github.com/ibeStephen.' },
-    { q: 'What has he built?', a: 'MindLink, Thika Prestige Motors inventory site with admin panel, The Vault nightclub site, Malkan Nutritive Herbs storefront with M-Pesa ordering, Smart Attendance RFID system, and Routine Builder. Open projects.js for details.' }
+  /* Stephen's Copilot: trained questions brain.
+     Optional real AI: set COPILOT_ENDPOINT to your own backend proxy URL.
+     The proxy should accept POST JSON { message, history } and return
+     JSON { reply }. Keep any AI API key on that server only, never in
+     this page. While the endpoint is empty, answers come from the
+     trained questions below. */
+  var COPILOT_ENDPOINT = '';
+  var COPILOT_SUGGESTIONS = [
+    'Tell me about Stephen?',
+    'What projects has Stephen built?',
+    'Tell me about his work experience',
+    "What's his tech stack?",
+    'How can I contact Stephen?',
+    'Is Stephen available for work?'
   ];
+  var COPILOT_INTENTS = [
+    { id: 'greeting', keys: [['hello', 3], ['hi', 3], ['hey', 3], ['good morning', 4], ['good afternoon', 4], ['good evening', 4], ['habari', 4], ['jambo', 4]],
+      a: 'Hello, and welcome. I can tell you about Stephen, his projects, his tech stack, his experience, or whether he is available for work. What would you like to know?',
+      follow: ['Tell me about Stephen?', 'What projects has Stephen built?', 'Is Stephen available for work?'] },
+    { id: 'about', keys: [['tell me about stephen', 6], ['who is stephen', 6], ['about him', 4], ['about stephen', 5], ['introduce', 4], ['himself', 3], ['background', 3], ['bio', 4], ['summary', 3], ['profile', 3]],
+      a: 'Stephen Kimanzi is a React Native developer and IT support practitioner based in Thika, Kenya.\nHe builds mobile apps and the backends behind them, mostly with React Native, Expo and TypeScript. He also has four years of practical IT support experience, so he understands how software behaves in real people\'s hands.\nRight now he is an industrial intern at Cly Technologies and freelances in React Native for a US based client. His flagship project is MindLink, a mental wellness app he is building solo.',
+      follow: ['What projects has Stephen built?', "What's his tech stack?", 'Is Stephen available for work?'] },
+    { id: 'projects', keys: [['projects', 4], ['built', 3], ['build', 2], ['portfolio', 3], ['apps has', 3], ['work has he done', 4], ['examples', 3], ['showcase', 3]],
+      a: 'His main projects are:\nMindLink, his flagship mental wellness app with Mia, an AI companion.\nThika Prestige Motors, a vehicle inventory site with a secure admin panel.\nThe Vault, a nightclub website built at Cly Technologies.\nMalkan Nutritive Herbs, a storefront with M-Pesa ordering.\nSmart Attendance, an RFID attendance system.\nRoutine Builder, a React Native habit tracker.\nAsk me about any one of them, or open projects.js for the full cards.',
+      follow: ['Tell me about MindLink', 'Tell me about Thika Prestige Motors', "What's his tech stack?"] },
+    { id: 'mindlink', keys: [['mindlink', 6], ['mia', 5], ['wellness', 4], ['mental health', 4], ['flagship', 4]],
+      a: 'MindLink is Stephen\'s flagship project, a mental wellness app he founded and is building solo.\nIts assistant, Mia, does not give generic advice. She answers using what the person has actually logged: mood, sleep and journal entries. The app has ten screens including chat, mood tracking, journal, sleep and medication.\nUnder the hood it is React Native and Expo on the front, a Node and Express API with MongoDB Atlas behind it, JWT auth with refresh token rotation, OpenAI GPT-4o for Mia, Expo push reminders and Jest tests on the backend.\nIt is still in development and not on the app stores yet. The mobile code is public at github.com/ibeStephen/mindlink.',
+      follow: ['What projects has Stephen built?', "What's his tech stack?", 'How can I contact Stephen?'] },
+    { id: 'prestige', keys: [['prestige', 6], ['thika prestige', 6], ['motors', 4], ['car dealer', 4], ['vehicle', 3], ['inventory', 3]],
+      a: 'Thika Prestige Motors is a client project Stephen delivered end to end, from requirements gathering to handover.\nIt is a public vehicle inventory website for a car dealer in Thika, with a secure admin panel so the client can update stock without calling a developer every time.',
+      follow: ['What projects has Stephen built?', 'Tell me about MindLink', 'Is Stephen available for work?'] },
+    { id: 'vault', keys: [['vault', 6], ['nightclub', 5]],
+      a: 'The Vault is a website Stephen developed during his industrial internship at Cly Technologies.\nIt is for an exclusive nightclub, with events, gallery and contact pages, all loading their content from a single PHP backend. Built with HTML, CSS, JavaScript, PHP and MySQL.',
+      follow: ['Tell me about his work experience', 'What projects has Stephen built?', "What's his tech stack?"] },
+    { id: 'malkan', keys: [['malkan', 6], ['herbs', 5], ['m-pesa', 5], ['mpesa', 5], ['daraja', 5], ['storefront', 3], ['ecommerce', 3], ['e-commerce', 3]],
+      a: 'Malkan Nutritive Herbs is a three page storefront Stephen built for a herbal products business in Maua, Meru.\nOrdering is built in: visitors open a product order modal and can pay with M-Pesa through the Daraja API, or pay on delivery.',
+      follow: ['What projects has Stephen built?', "What's his tech stack?", 'How can I contact Stephen?'] },
+    { id: 'attendance', keys: [['attendance', 6], ['rfid', 6], ['iot', 4], ['smart attendance', 6]],
+      a: 'Smart Attendance is a full stack attendance system Stephen built combining RFID hardware with a web application.\nIt replaces paper registers and manual roll calls, making attendance records instant and reliable.',
+      follow: ['What projects has Stephen built?', 'Tell me about MindLink', "What's his tech stack?"] },
+    { id: 'routine', keys: [['routine builder', 6], ['habit', 5], ['routine', 4]],
+      a: 'Routine Builder is a habit tracker Stephen designed and built with React Native, TypeScript and Expo.\nIt is planned in three phases, starting with a shippable MVP, which says a lot about how he scopes work: small first release, then grow.',
+      follow: ['What projects has Stephen built?', "What's his tech stack?", 'Is Stephen available for work?'] },
+    { id: 'stack', keys: [['tech stack', 6], ['stack', 4], ['skills', 4], ['technologies', 4], ['tools', 3], ['languages', 3], ['frameworks', 3], ['what does he use', 4]],
+      a: 'His core stack:\nMobile: React Native, Expo, TypeScript, JavaScript.\nWeb and backend: Node.js, Express, PHP, HTML, CSS, REST APIs.\nData: MongoDB, PostgreSQL, MySQL, Supabase, Firebase.\nIT support: desktop setup and troubleshooting, software installation, printers and peripherals, Wi-Fi and basic LAN, structured cabling, backups, user support and documentation.\nThe full grouped list is in skills.json.',
+      follow: ['Tell me about his work experience', 'What projects has Stephen built?', 'Is Stephen available for work?'] },
+    { id: 'react-native', keys: [['react native', 6], ['expo', 5], ['mobile', 3], ['android', 3], ['ios', 3], ['typescript', 4]],
+      a: 'React Native with Expo and TypeScript is Stephen\'s core specialism.\nHe uses it in his freelance work for a US based client, in MindLink, and in Routine Builder. He is comfortable owning the whole product: the screens people tap, the API behind them, and the data model underneath.',
+      follow: ["What's his tech stack?", 'Tell me about MindLink', 'Is Stephen available for work?'] },
+    { id: 'backend', keys: [['backend', 5], ['api', 4], ['node', 4], ['express', 4], ['database', 4], ['mongodb', 4], ['server', 3], ['full stack', 4], ['full-stack', 4]],
+      a: 'Yes, he builds backends too. Node.js and Express with REST APIs, JWT authentication, and databases including MongoDB Atlas, PostgreSQL, MySQL, Supabase and Firebase.\nMindLink is the best example: its API handles auth with refresh token rotation, mood, journal, medication, push notifications and the Mia AI service. He also builds PHP and MySQL sites, like The Vault.',
+      follow: ['Tell me about MindLink', "What's his tech stack?", 'What projects has Stephen built?'] },
+    { id: 'experience', keys: [['work experience', 6], ['experience', 4], ['worked', 3], ['jobs', 3], ['career', 3], ['employment', 3], ['history', 2]],
+      a: 'His experience in short:\nIndustrial Intern at Cly Technologies, building client websites with HTML, CSS, JavaScript, PHP and MySQL.\nFreelance React Native developer for a US based client, remote.\nFour years of practical IT support: setup, troubleshooting, networks, printers, backups and user support.\nSecretary General of the Developer Club at Gretsa University.\nThe timeline is in experience.ts.',
+      follow: ['Tell me about the internship', 'Tell me about his IT support', 'Is Stephen available for work?'] },
+    { id: 'internship', keys: [['intern', 5], ['internship', 5], ['cly', 6]],
+      a: 'Stephen is an industrial intern at Cly Technologies.\nThere he builds client websites using HTML, CSS, JavaScript, PHP and MySQL, following the company naming and database conventions. The Vault nightclub site is one piece of work from the internship.',
+      follow: ['Tell me about The Vault', 'Tell me about his work experience', 'Is Stephen available for work?'] },
+    { id: 'freelance', keys: [['freelance', 5], ['freelancer', 5], ['us client', 5], ['client work', 4], ['clients', 3]],
+      a: 'Alongside the internship, Stephen freelances as a React Native developer for a US based client, working remotely.\nHe is used to Git based collaboration, clear written updates across time zones, and small steady releases. Client website work includes Thika Prestige Motors and Malkan Nutritive Herbs.',
+      follow: ['What projects has Stephen built?', 'Is Stephen available for work?', 'How can I contact Stephen?'] },
+    { id: 'it-support', keys: [['it support', 6], ['support experience', 5], ['helpdesk', 4], ['help desk', 4], ['troubleshoot', 4], ['printer', 4], ['cabling', 5], ['network', 3], ['wi-fi', 4], ['wifi', 4], ['hardware', 3], ['ict', 4]],
+      a: 'Stephen has four years of practical IT support experience.\nThat covers computer and laptop setup and troubleshooting, software installation and updates, printers and peripherals, Wi-Fi setup and basic LAN networking, hands on structured cabling, data backups, and user support and training.\nHe documents issues carefully and explains technical problems in plain language. That support background is also why his software tends to handle real world failure well.',
+      follow: ['Is Stephen available for work?', 'Can he work shifts?', 'How can I contact Stephen?'] },
+    { id: 'education', keys: [['education', 5], ['degree', 4], ['university', 4], ['gretsa', 6], ['studied', 4], ['study', 3], ['college', 3], ['graduate', 3], ['qualifications', 4]],
+      a: 'Stephen holds a BSc in Computer Science from Gretsa University in Thika.\nWhile there he was Secretary General of the Developer Club. He is also working through Cisco and HarvardX courses to keep building his networking and computer science depth.',
+      follow: ['Tell me about Stephen?', 'Tell me about his work experience', "What's his tech stack?"] },
+    { id: 'learning', keys: [['learning', 4], ['courses', 4], ['cisco', 5], ['harvardx', 5], ['certifications', 4], ['certified', 3], ['studying', 3]],
+      a: 'He keeps learning on the side. Cisco networking courses and HarvardX computer science courses are in progress.\nHe has also said he wants to keep building up his Django and larger codebase skills over time.',
+      follow: ["What's his tech stack?", 'Tell me about Stephen?', 'Is Stephen available for work?'] },
+    { id: 'club', keys: [['developer club', 6], ['secretary', 5], ['leadership', 4], ['community', 3]],
+      a: 'Stephen was Secretary General of the Developer Club at Gretsa University.\nIt is part of why he communicates well with both technical and non technical people, and why documentation and handovers come naturally to him.',
+      follow: ['Tell me about Stephen?', 'Tell me about his work experience', 'Why should we hire Stephen?'] },
+    { id: 'availability', keys: [['available', 5], ['availability', 5], ['open to work', 5], ['looking for work', 5], ['hiring', 3], ['hire him', 4], ['start', 3], ['notice', 4], ['when can he', 4]],
+      a: 'Yes, Stephen is available for work and can start immediately.\nHe is open to two kinds of roles, whichever comes first: remote software roles, especially React Native, and IT support or ICT roles around Thika and Nairobi.\nEmail stephenkimanzi3022@gmail.com with the role details and he will reply within a day or two.',
+      follow: ['How can I contact Stephen?', 'What salary is he expecting?', 'Can he work shifts?'] },
+    { id: 'remote', keys: [['remote', 5], ['work from home', 5], ['hybrid', 4], ['on site', 4], ['onsite', 4], ['on-site', 4], ['office', 3]],
+      a: 'Both work for him. For software roles he is set up for remote work and already freelances for a US based client across time zones.\nFor IT support he is available on site around Thika, Kiambu and Nairobi. He is based in Thika, Kenya, on East Africa Time, UTC+3.',
+      follow: ['Where is Stephen based?', 'Is Stephen available for work?', 'How can I contact Stephen?'] },
+    { id: 'location', keys: [['where', 3], ['based', 4], ['location', 4], ['thika', 5], ['nairobi', 4], ['kenya', 3], ['live', 3], ['timezone', 4], ['time zone', 4]],
+      a: 'Stephen is based in Thika, Kenya, on East Africa Time, UTC+3.\nHe can work on site around Thika, Kiambu and Nairobi, and remotely for software roles anywhere the time zone overlap works.',
+      follow: ['Can he relocate?', 'Is Stephen available for work?', 'How can I contact Stephen?'] },
+    { id: 'relocate', keys: [['relocate', 6], ['relocation', 6], ['move', 3], ['abroad', 3]],
+      a: 'That is one to ask Stephen directly. He is based in Thika and available on site around Thika and Nairobi, plus remote for software roles.\nEmail stephenkimanzi3022@gmail.com and tell him where the role is based.',
+      follow: ['How can I contact Stephen?', 'Is Stephen available for work?', 'Where is Stephen based?'] },
+    { id: 'shifts', keys: [['shift', 5], ['night', 3], ['weekend', 4], ['rotating', 4], ['hours', 3]],
+      a: 'Yes. Stephen is willing to work rotating day and night shifts, hybrid patterns, and weekends where the role needs it.\nThat flexibility is part of why IT support and service desk roles suit him well.',
+      follow: ['Is Stephen available for work?', 'Tell me about his IT support', 'How can I contact Stephen?'] },
+    { id: 'salary', keys: [['salary', 6], ['pay', 3], ['compensation', 5], ['expecting', 4], ['how much', 4], ['earn', 3]],
+      a: 'For a full time role, Stephen\'s expected salary is KES 40,000 a month.\nThe final number depends on the role, location and shift pattern, so it is worth a direct conversation. Email stephenkimanzi3022@gmail.com with the details.',
+      follow: ['Is Stephen available for work?', 'How can I contact Stephen?', 'Why should we hire Stephen?'] },
+    { id: 'rates', keys: [['how much does he charge', 9], ['charge for', 7], ['rate', 4], ['rates', 4], ['freelance rate', 6], ['charge', 4], ['cost', 3], ['price', 3], ['quote', 4], ['budget', 3]],
+      a: 'Freelance rates depend on the project scope, so Stephen quotes per project rather than publishing a rate card.\nEmail stephenkimanzi3022@gmail.com with what you want built and he will come back with a plan and a price.',
+      follow: ['How can I contact Stephen?', 'What projects has Stephen built?', 'Is Stephen available for work?'] },
+    { id: 'contact', keys: [['contact', 5], ['email', 5], ['phone', 5], ['call', 4], ['reach', 4], ['whatsapp', 5], ['number', 3], ['message him', 4]],
+      a: 'The fastest way is email: stephenkimanzi3022@gmail.com. He replies within a day or two.\nYou can also call him on +254 799 155 636, or find his code at github.com/ibeStephen.\nThe contact.css file on this site has a form that opens your email app addressed to him.',
+      follow: ['Is Stephen available for work?', 'Where can I see his resume?', 'What projects has Stephen built?'] },
+    { id: 'github', keys: [['github', 6], ['code', 3], ['repos', 4], ['repositories', 4], ['open source', 4]],
+      a: 'His GitHub is github.com/ibeStephen.\nMindLink\'s mobile client is public at github.com/ibeStephen/mindlink, and this portfolio itself is in ibeStephen/stephen-portfolio if you want to see how it is built.',
+      follow: ['Tell me about MindLink', 'What projects has Stephen built?', 'How can I contact Stephen?'] },
+    { id: 'resume', keys: [['resume', 6], ['cv', 5], ['curriculum', 4]],
+      a: 'There is a printable resume linked in the explorer as Stephen_Kimanzi_Resume.pdf. It opens a clean resume page you can print or save as PDF.\nIf you need the document version, email stephenkimanzi3022@gmail.com and he will send it over.',
+      follow: ['How can I contact Stephen?', 'Tell me about his work experience', 'Is Stephen available for work?'] },
+    { id: 'why-hire', keys: [['why should we hire', 9], ['why hire', 7], ['why should', 6], ['strengths', 5], ['strength', 4], ['good fit', 4], ['stand out', 4], ['choose him', 4], ['best candidate', 4]],
+      a: 'Three reasons he stands out:\nHe ships whole products, not just screens. MindLink alone covers mobile, API, database, auth, AI integration, push notifications and tests.\nHe has four years of IT support, so he builds like someone who will have to support what he ships, because often he will.\nHe communicates clearly, documents carefully, and can start immediately, remote or on site around Thika and Nairobi.',
+      follow: ['Is Stephen available for work?', 'How can I contact Stephen?', 'What projects has Stephen built?'] },
+    { id: 'authorisation', keys: [['authorised', 5], ['authorized', 5], ['work permit', 5], ['visa', 4], ['eligible', 4], ['right to work', 5]],
+      a: 'Yes. Stephen is legally authorised to work in Kenya.\nFor remote roles with companies outside Kenya, he already freelances for a US based client, so contractor style arrangements are familiar to him.',
+      follow: ['Is Stephen available for work?', 'How can I contact Stephen?', 'Where is Stephen based?'] },
+    { id: 'laptop', keys: [['laptop', 6], ['computer', 3], ['equipment', 4], ['own device', 4]],
+      a: 'Yes, Stephen has a personal laptop in good working condition, so he can start remote work without waiting on equipment.',
+      follow: ['Is Stephen available for work?', 'How can I contact Stephen?', "What's his tech stack?"] },
+    { id: 'languages', keys: [['languages does he speak', 6], ['speak', 4], ['english', 4], ['swahili', 4], ['kiswahili', 4]],
+      a: 'Stephen works in English, written and spoken, and he is based in Kenya where Kiswahili is widely spoken.\nFor anything specific about language requirements, email him at stephenkimanzi3022@gmail.com.',
+      follow: ['How can I contact Stephen?', 'Tell me about Stephen?', 'Is Stephen available for work?'] },
+    { id: 'website', keys: [['this site', 5], ['this portfolio', 5], ['built this', 4], ['vs code', 5], ['vscode', 5], ['themes', 4], ['theme', 3]],
+      a: 'This portfolio is styled as a VS Code window and built with plain HTML, CSS and JavaScript, no build step.\nTry Ctrl+P for quick open, Ctrl+backtick for the terminal, and the Settings gear for colour themes like Tokyo Night, Catppuccin and Gruvbox. The source is at github.com/ibeStephen/stephen-portfolio.',
+      follow: ['What projects has Stephen built?', 'Where is his GitHub?', 'Tell me about Stephen?'] },
+    { id: 'support-him', keys: [['support stephen', 6], ['support him', 5], ['help him', 3], ['refer', 4], ['recommend', 3]],
+      a: 'The best support is a real opportunity: a remote software role, an IT support role around Thika or Nairobi, or a freelance project.\nA referral or an introduction also goes a long way. Email stephenkimanzi3022@gmail.com and he will take it from there.',
+      follow: ['Is Stephen available for work?', 'How can I contact Stephen?', 'Why should we hire Stephen?'] },
+    { id: 'thanks', keys: [['thank', 5], ['thanks', 5], ['asante', 5], ['great', 2], ['nice', 2], ['cool', 2]],
+      a: 'You are welcome. If you are hiring, Stephen can start immediately and replies to email within a day or two: stephenkimanzi3022@gmail.com.',
+      follow: ['How can I contact Stephen?', 'Is Stephen available for work?', 'What projects has Stephen built?'] },
+    { id: 'bye', keys: [['bye', 5], ['goodbye', 5], ['see you', 4]],
+      a: 'Goodbye for now. Stephen is one email away at stephenkimanzi3022@gmail.com whenever you are ready.',
+      follow: ['How can I contact Stephen?', 'Is Stephen available for work?'] }
+  ];
+  var COPILOT_SYNONYMS = {
+    hire: 'available', hiring: 'available', job: 'available', jobs: 'available',
+    role: 'available', roles: 'available', vacancy: 'available', opening: 'available',
+    cv: 'resume', stack: 'skills', tech: 'skills', technologies: 'skills',
+    built: 'projects', build: 'projects', apps: 'projects', app: 'projects',
+    mail: 'email', telephone: 'phone', mobile: 'phone',
+    school: 'education', college: 'education', degree: 'education',
+    pay: 'salary', wage: 'salary', wages: 'salary'
+  };
+  function copilotNormalize(text) {
+    return ' ' + String(text || '').toLowerCase()
+      .replace(/[^a-z0-9+\- ]+/g, ' ')
+      .replace(/\s+/g, ' ') + ' ';
+  }
+  function copilotAnswer(text) {
+    var t = copilotNormalize(text);
+    var words = t.trim().split(' ');
+    var expanded = words.map(function (w) { return COPILOT_SYNONYMS[w] || w; });
+    var best = null, bestScore = 0;
+    COPILOT_INTENTS.forEach(function (intent) {
+      var score = 0;
+      intent.keys.forEach(function (pair) {
+        var key = pair[0], weight = pair[1];
+        if (key.indexOf(' ') > -1) {
+          if (t.indexOf(' ' + key + ' ') > -1 || t.indexOf(key) > -1) score += weight;
+        } else if (expanded.indexOf(key) > -1) {
+          score += weight;
+        } else {
+          for (var i = 0; i < expanded.length; i++) {
+            if (expanded[i].length > 4 && key.length > 3 &&
+                Math.abs(expanded[i].length - key.length) <= 3 &&
+                (expanded[i].indexOf(key) === 0 || key.indexOf(expanded[i]) === 0)) {
+              score += Math.max(1, weight - 1);
+              break;
+            }
+          }
+        }
+      });
+      if (score > bestScore) { bestScore = score; best = intent; }
+    });
+    if (best && bestScore >= 3) return best;
+    return {
+      id: 'fallback',
+      a: 'I answer from Stephen\'s portfolio info, and I do not have that one yet.\nTry asking about his projects, MindLink, tech stack, experience, availability or contact details. For anything else, email Stephen directly at stephenkimanzi3022@gmail.com and he will reply within a day or two.',
+      follow: ['Tell me about Stephen?', 'What projects has Stephen built?', 'How can I contact Stephen?']
+    };
+  }
   var panel = document.getElementById('ask-panel');
   var askBody = document.getElementById('ask-body');
+  var askMessages = document.getElementById('ask-messages');
   var askChips = document.getElementById('ask-chips');
-  function askSay(text, me) {
-    var div = document.createElement('div');
-    div.className = 'msg' + (me ? ' me' : '');
-    var span = document.createElement('span');
-    span.textContent = text;
-    div.appendChild(span);
-    askBody.appendChild(div);
+  var askFollowups = document.getElementById('ask-followups');
+  var askInput = document.getElementById('ask-input');
+  var askSend = document.getElementById('ask-send');
+  var copilotBusy = false;
+  var copilotHistory = [];
+  var copilotLastFocus = null;
+  var COPILOT_AVATAR = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#7c4dff"/><circle cx="9" cy="10" r="1.4" fill="#fff"/><circle cx="15" cy="10" r="1.4" fill="#fff"/><path d="M8 14.5c1.2 1.6 2.6 2.4 4 2.4s2.8-.8 4-2.4" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>';
+  function copilotTime() {
+    try {
+      return new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Nairobi', hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return ''; }
+  }
+  function copilotRichText(el, text) {
+    var parts = String(text).split(/([\w.+-]+@[\w-]+\.[\w.]+|github\.com\/[\w\-\/]+|https?:\/\/[^\s]+)/g);
+    parts.forEach(function (part) {
+      if (!part) return;
+      if (/^[\w.+-]+@[\w-]+\.[\w.]+$/.test(part)) {
+        var a = document.createElement('a');
+        a.href = 'mailto:' + part; a.textContent = part; el.appendChild(a);
+      } else if (/^github\.com\//.test(part) || /^https?:\/\//.test(part)) {
+        var link = document.createElement('a');
+        link.href = /^https?:\/\//.test(part) ? part : 'https://' + part;
+        link.target = '_blank'; link.rel = 'noopener'; link.textContent = part;
+        el.appendChild(link);
+      } else {
+        part.split('\n').forEach(function (line, i, arr) {
+          el.appendChild(document.createTextNode(line));
+          if (i < arr.length - 1) el.appendChild(document.createElement('br'));
+        });
+      }
+    });
+  }
+  function copilotScroll() {
     askBody.scrollTop = askBody.scrollHeight;
   }
-  function answerFor(text) {
-    var t = text.toLowerCase();
-    if (/mindlink|mia|wellness/.test(t)) return QA[2].a;
-    if (/availab|start|hire|job|role|shift|remote|relocat/.test(t)) return QA[1].a + ' Email stephenkimanzi3022@gmail.com to talk.';
-    if (/contact|email|phone|reach|call|whatsapp/.test(t)) return QA[3].a;
-    if (/project|built|build|work|portfolio|app/.test(t)) return QA[4].a;
-    if (/skill|stack|tech|react|node|support|cabling|network|printer/.test(t)) return 'Mobile: React Native, Expo, TypeScript. Backend: Node, Express, PHP, REST APIs. Data: MongoDB, PostgreSQL, MySQL, Supabase, Firebase. IT support: desktop setup, troubleshooting, printers, Wi-Fi and LAN, structured cabling, backups, user training. Full list in skills.json.';
-    if (/education|degree|university|study|gretsa|school/.test(t)) return 'BSc Computer Science, Gretsa University in Thika. He was Secretary General of the Developer Club there, and Cisco and HarvardX courses are in progress.';
-    if (/experience|cly|intern|freelance|client/.test(t)) return 'Industrial intern at Cly Technologies, freelance React Native developer for a US client, and four years of practical IT support. Timeline is in experience.ts.';
-    if (/where|location|based|thika|nairobi|kenya/.test(t)) return 'Based in Thika, Kenya (EAT, UTC+3). Available on site around Thika, Kiambu and Nairobi, and remote for software roles.';
-    if (/resume|cv/.test(t)) return 'There is a printable resume linked in the explorer as resume.pdf, and on the home page. It opens resume.html, which you can print to PDF.';
-    if (/salary|pay|rate|cost/.test(t)) return 'That is a conversation for Stephen directly. Email stephenkimanzi3022@gmail.com with the role details.';
-    if (/hello|hi|hey/.test(t)) return 'Hello. Ask me about his skills, projects, availability or how to reach him.';
-    return 'I only know what is on this portfolio. Try asking about skills, MindLink, projects, experience, availability or contact details. For anything else, email stephenkimanzi3022@gmail.com.';
+  function copilotSay(text, me) {
+    var row = document.createElement('div');
+    row.className = 'msg ' + (me ? 'me' : 'bot');
+    if (!me) {
+      var av = document.createElement('span');
+      av.className = 'msg-avatar'; av.innerHTML = COPILOT_AVATAR;
+      row.appendChild(av);
+    }
+    var wrap = document.createElement('div');
+    var bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    copilotRichText(bubble, text);
+    var meta = document.createElement('div');
+    meta.className = 'msg-meta';
+    meta.textContent = (me ? 'You' : "Stephen's Copilot") + ' · ' + copilotTime();
+    wrap.appendChild(bubble);
+    wrap.appendChild(meta);
+    row.appendChild(wrap);
+    askMessages.appendChild(row);
+    copilotScroll();
+    return row;
   }
-  QA.forEach(function (item) {
-    var chip = document.createElement('button');
-    chip.type = 'button';
-    chip.textContent = item.q;
-    chip.addEventListener('click', function () { askSay(item.q, true); setTimeout(function () { askSay(item.a); }, 250); });
-    askChips.appendChild(chip);
+  function copilotTyping() {
+    var row = document.createElement('div');
+    row.className = 'msg bot';
+    row.setAttribute('aria-label', "Stephen's Copilot is typing");
+    var av = document.createElement('span');
+    av.className = 'msg-avatar'; av.innerHTML = COPILOT_AVATAR;
+    var bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.innerHTML = '<span class="typing-dots"><i></i><i></i><i></i></span>';
+    row.appendChild(av);
+    row.appendChild(bubble);
+    askMessages.appendChild(row);
+    copilotScroll();
+    return row;
+  }
+  function copilotFollowups(list) {
+    askFollowups.innerHTML = '';
+    (list || []).slice(0, 3).forEach(function (q) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = q;
+      b.addEventListener('click', function () { copilotAsk(q); });
+      askFollowups.appendChild(b);
+    });
+    askFollowups.classList.toggle('show', !!(list && list.length));
+  }
+  function copilotReply(text, follow) {
+    copilotSay(text, false);
+    copilotHistory.push({ role: 'assistant', content: text });
+    copilotFollowups(follow);
+  }
+  function copilotAsk(text) {
+    text = String(text || '').trim();
+    if (!text || copilotBusy) return;
+    copilotBusy = true;
+    askSend.disabled = true;
+    panel.classList.add('started');
+    askFollowups.classList.remove('show');
+    copilotSay(text, true);
+    copilotHistory.push({ role: 'user', content: text });
+    var typing = copilotTyping();
+    var started = Date.now();
+    function finish(answerText, follow) {
+      var wait = reduced ? 60 : Math.max(0, 650 + Math.min(700, answerText.length) - (Date.now() - started));
+      setTimeout(function () {
+        typing.remove();
+        copilotBusy = false;
+        askSend.disabled = false;
+        copilotReply(answerText, follow);
+        if (window.innerWidth > 820) askInput.focus();
+      }, wait);
+    }
+    if (COPILOT_ENDPOINT) {
+      var done = false;
+      var timer = setTimeout(function () {
+        if (done) return; done = true;
+        var local = copilotAnswer(text);
+        finish(local.a, local.follow);
+      }, 12000);
+      fetch(COPILOT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, history: copilotHistory.slice(-10) })
+      }).then(function (r) { return r.json(); }).then(function (data) {
+        if (done) return; done = true; clearTimeout(timer);
+        if (data && data.reply) finish(String(data.reply), ['What projects has Stephen built?', 'Is Stephen available for work?', 'How can I contact Stephen?']);
+        else { var local = copilotAnswer(text); finish(local.a, local.follow); }
+      }).catch(function () {
+        if (done) return; done = true; clearTimeout(timer);
+        var local = copilotAnswer(text);
+        finish(local.a, local.follow);
+      });
+    } else {
+      var local = copilotAnswer(text);
+      finish(local.a, local.follow);
+    }
+  }
+  COPILOT_SUGGESTIONS.forEach(function (q) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    var spark = document.createElement('span');
+    spark.className = 'spark'; spark.setAttribute('aria-hidden', 'true'); spark.innerHTML = '&#10022;';
+    var label = document.createElement('span');
+    label.textContent = q;
+    b.appendChild(spark);
+    b.appendChild(label);
+    b.addEventListener('click', function () { copilotAsk(q); });
+    askChips.appendChild(b);
   });
+  function copilotReset() {
+    askMessages.innerHTML = '';
+    copilotHistory = [];
+    copilotBusy = false;
+    askSend.disabled = false;
+    panel.classList.remove('started');
+    askFollowups.innerHTML = '';
+    askFollowups.classList.remove('show');
+    askBody.scrollTop = 0;
+    if (window.innerWidth > 820) askInput.focus();
+  }
   function toggleAsk(force) {
     var open = typeof force === 'boolean' ? force : !panel.classList.contains('open');
+    if (open && !panel.classList.contains('open')) copilotLastFocus = document.activeElement;
     panel.classList.toggle('open', open);
-    if (open) document.getElementById('ask-input').focus();
+    panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (open && window.innerWidth > 820) {
+      setTimeout(function () { askInput.focus(); }, reduced ? 0 : 360);
+    }
+    if (!open && copilotLastFocus && copilotLastFocus.focus) copilotLastFocus.focus();
   }
   var askOpen = document.getElementById('ask-open');
   if (askOpen) askOpen.addEventListener('click', function () { toggleAsk(); });
   document.getElementById('ask-close').addEventListener('click', function () { toggleAsk(false); });
+  document.getElementById('ask-new').addEventListener('click', copilotReset);
+  document.getElementById('copilot-sparkle').addEventListener('click', function () {
+    askBody.scrollTop = 0;
+    if (window.innerWidth > 820) askInput.focus();
+  });
+  document.getElementById('copilot-search').addEventListener('click', function () {
+    toggleAsk(false);
+    openPalette();
+  });
+  document.getElementById('copilot-burger').addEventListener('click', function () {
+    toggleAsk(false);
+    openDrawer('explorer');
+  });
   document.getElementById('ask-form').addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var input = document.getElementById('ask-input');
-    var text = input.value.trim();
+    var text = askInput.value.trim();
     if (!text) return;
-    askSay(text, true);
-    input.value = '';
-    setTimeout(function () { askSay(answerFor(text)); }, 300);
+    askInput.value = '';
+    copilotAsk(text);
   });
 
   /* Keyboard: Ctrl/Cmd + number keys switch files, like editor tabs */
