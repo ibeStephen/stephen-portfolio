@@ -4,7 +4,7 @@
   var FILES = [
     { id: 'home', name: 'home.tsx', color: '#4fc3f7', badge: 'TSX', lang: 'TypeScript React', hint: 'Hero, roles, stats' },
     { id: 'about', name: 'about.html', color: '#e34c26', badge: '</>', lang: 'HTML', hint: 'Who Stephen is' },
-    { id: 'projects', name: 'projects.js', color: '#f1e05a', badge: 'JS', lang: 'JavaScript', hint: 'MindLink and client work' },
+    { id: 'projects', name: 'projects.js', color: '#f1e05a', badge: 'JS', lang: 'JavaScript', hint: 'MindLink, SupportDesk and client work' },
     { id: 'skills', name: 'skills.json', color: '#dcdcaa', badge: '{}', lang: 'JSON', hint: 'Mobile, backend, data, IT support' },
     { id: 'experience', name: 'experience.ts', color: '#3178c6', badge: 'TS', lang: 'TypeScript', hint: 'Cly, freelance, support, degree' },
     { id: 'contact', name: 'contact.css', color: '#a074c4', badge: '#', lang: 'CSS', hint: 'Email, phone, GitHub' },
@@ -180,8 +180,8 @@
       a: 'Stephen Kimanzi is a React Native developer and IT support practitioner based in Thika, Kenya.\nHe builds mobile apps and the backends behind them, mostly with React Native, Expo and TypeScript. He also has four years of practical IT support experience, so he understands how software behaves in real people\'s hands.\nRight now he is an industrial intern at Cly Technologies and freelances in React Native for a US based client. His flagship project is MindLink, a mental wellness app he is building solo.',
       follow: ['What projects has Stephen built?', "What's his tech stack?", 'Is Stephen available for work?'] },
     { id: 'projects', keys: [['projects', 4], ['built', 3], ['build', 2], ['portfolio', 3], ['apps has', 3], ['work has he done', 4], ['examples', 3], ['showcase', 3]],
-      a: 'His main projects are:\nMindLink, his flagship mental wellness app with Mia, an AI companion.\nThika Prestige Motors, a vehicle inventory site with a secure admin panel.\nThe Vault, a nightclub website built at Cly Technologies.\nMalkan Nutritive Herbs, a storefront with M-Pesa ordering.\nSmart Attendance, an RFID attendance system.\nRoutine Builder, a React Native habit tracker.\nAsk me about any one of them, or open projects.js for the full cards.',
-      follow: ['Tell me about MindLink', 'Tell me about Thika Prestige Motors', "What's his tech stack?"] },
+      a: 'His main projects are:\nMindLink, his flagship mental wellness app with Mia, an AI companion.\nSupportDesk, a working IT helpdesk with live SLA tracking, an asset register and reports. The demo is live at ibestephen.github.io/supportdesk.\nThika Prestige Motors, a vehicle inventory site with a secure admin panel.\nThe Vault, a nightclub website built at Cly Technologies.\nMalkan Nutritive Herbs, a storefront with M-Pesa ordering.\nSmart Attendance, an RFID attendance system.\nRoutine Builder, a React Native habit tracker.\nAsk me about any one of them, or open projects.js for the full cards.',
+      follow: ['Tell me about MindLink', 'Tell me about SupportDesk', "What's his tech stack?"] },
     { id: 'mindlink', keys: [['mindlink', 6], ['mia', 5], ['wellness', 4], ['mental health', 4], ['flagship', 4]],
       a: 'MindLink is Stephen\'s flagship project, a mental wellness app he founded and is building solo.\nIts assistant, Mia, does not give generic advice. She answers using what the person has actually logged: mood, sleep and journal entries. The app has ten screens including chat, mood tracking, journal, sleep and medication.\nUnder the hood it is React Native and Expo on the front, a Node and Express API with MongoDB Atlas behind it, JWT auth with refresh token rotation, OpenAI GPT-4o for Mia, Expo push reminders and Jest tests on the backend.\nIt is still in development and not on the app stores yet. The mobile code is public at github.com/ibeStephen/mindlink.',
       follow: ['What projects has Stephen built?', "What's his tech stack?", 'How can I contact Stephen?'] },
@@ -218,6 +218,9 @@
     { id: 'freelance', keys: [['freelance', 5], ['freelancer', 5], ['us client', 5], ['client work', 4], ['clients', 3]],
       a: 'Alongside the internship, Stephen freelances as a React Native developer for a US based client, working remotely.\nHe is used to Git based collaboration, clear written updates across time zones, and small steady releases. Client website work includes Thika Prestige Motors and Malkan Nutritive Herbs.',
       follow: ['What projects has Stephen built?', 'Is Stephen available for work?', 'How can I contact Stephen?'] },
+    { id: 'supportdesk', keys: [['supportdesk', 8], ['helpdesk', 6], ['help desk', 6], ['ticketing', 6], ['tickets', 5], ['sla', 6], ['asset register', 6], ['service desk', 6], ['support system', 5], ['itil', 4], ['knowledge base', 5]],
+      a: 'SupportDesk is Stephen\'s IT helpdesk project, built from his four years of IT support experience.\nIt is a working system, not a mockup: sign in as Admin, Agent or Requester and the interface changes with your role. Tickets have live SLA countdowns by priority, Critical 4 hours, High 8, Medium 24 and Low 72, with breach badges, comments and assignment workflows. There is also an asset register with warranty expiry alerts, a searchable knowledge base, reports on category, status, department, SLA compliance and agent workload, an activity log and notifications.\nThe live demo is at ibestephen.github.io/supportdesk and the source is at github.com/ibeStephen/supportdesk. Sample data is fictional and clearly labelled, and a Node and Express backend with PostgreSQL is included for the full version.',
+      follow: ['What projects has Stephen built?', 'Tell me about MindLink', 'How can I contact Stephen?'] },
     { id: 'it-support', keys: [['it support', 6], ['support experience', 5], ['helpdesk', 4], ['help desk', 4], ['troubleshoot', 4], ['printer', 4], ['cabling', 5], ['network', 3], ['wi-fi', 4], ['wifi', 4], ['hardware', 3], ['ict', 4]],
       a: 'Stephen has four years of practical IT support experience.\nThat covers computer and laptop setup and troubleshooting, software installation and updates, printers and peripherals, Wi-Fi setup and basic LAN networking, hands on structured cabling, data backups, and user support and training.\nHe documents issues carefully and explains technical problems in plain language. That support background is also why his software tends to handle real world failure well.',
       follow: ['Is Stephen available for work?', 'Can he work shifts?', 'How can I contact Stephen?'] },
@@ -617,6 +620,7 @@
   /* Search panel */
   var SEARCH_INDEX = [
     ['MindLink', 'projects', 'AI wellness app, Mia, GPT-4o, ten screens'],
+    ['SupportDesk', 'projects', 'IT helpdesk, SLA tracking, ticketing, asset register, live demo'],
     ['Thika Prestige Motors', 'projects', 'Vehicle inventory site and admin panel'],
     ['The Vault', 'projects', 'Nightclub site built at Cly Technologies'],
     ['Malkan Nutritive Herbs', 'projects', 'Storefront with M-Pesa Daraja ordering'],
@@ -673,9 +677,10 @@
     if (!raw) return;
     termPrint('stephen@thika:~/portfolio$ ' + raw);
     var cmd = raw.toLowerCase();
-    if (cmd === 'help') termPrint('Commands: whoami, projects, skills, chess, contact, hire, resume, open <file>, clear, exit');
+    if (cmd === 'help') termPrint('Commands: whoami, projects, supportdesk, skills, chess, contact, hire, resume, open <file>, clear, exit');
     else if (cmd === 'whoami') termPrint('Stephen Kimanzi. React Native developer and IT support practitioner, Thika, Kenya.');
-    else if (cmd === 'projects') { termPrint('Opening projects.js'); openFile('projects'); }
+    else if (cmd === 'projects') { termPrint('MindLink, SupportDesk (live demo: ibestephen.github.io/supportdesk), Thika Prestige Motors, The Vault, Malkan Nutritive Herbs, Smart Attendance, Routine Builder. Opening projects.js'); openFile('projects'); }
+    else if (cmd === 'supportdesk' || cmd === 'helpdesk') { termPrint('Opening SupportDesk live demo in a new tab.'); window.open('https://ibestephen.github.io/supportdesk/', '_blank'); }
     else if (cmd === 'skills') { termPrint('Opening skills.json'); openFile('skills'); }
     else if (cmd === 'chess') { termPrint('Opening chess.tsx. Good luck.'); openFile('chess'); }
     else if (cmd === 'contact' || cmd === 'hire') { termPrint('Email stephenkimanzi3022@gmail.com, phone +254 799 155 636. Can start immediately.'); openFile('contact'); }
@@ -720,7 +725,8 @@
     { label: 'Extensions', hint: 'Tools in the workflow', run: function () { showPanel('extensions'); } },
     { label: 'Settings', hint: 'Minimap, line numbers, text size', run: function () { showPanel('settings'); } },
     { label: 'Copy email address', hint: 'stephenkimanzi3022@gmail.com', run: function () { copyEmail(); } },
-    { label: 'View MindLink code', hint: 'github.com/ibeStephen/mindlink', run: function () { window.open('https://github.com/ibeStephen/mindlink', '_blank'); } }
+    { label: 'View MindLink code', hint: 'github.com/ibeStephen/mindlink', run: function () { window.open('https://github.com/ibeStephen/mindlink', '_blank'); } },
+    { label: 'Open SupportDesk demo', hint: 'ibestephen.github.io/supportdesk', run: function () { window.open('https://ibestephen.github.io/supportdesk/', '_blank'); } }
   ]);
   function renderPalette() {
     var q = paletteInput.value.trim().toLowerCase();
